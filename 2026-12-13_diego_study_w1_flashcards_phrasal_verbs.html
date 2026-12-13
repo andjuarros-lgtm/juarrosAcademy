@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flashcards · Phrasal verbs & expressions</title>
+<style>
+ :root{--brand:#2c4a7a;--soft:#e7eef8;--ink:#1f2a37;--muted:#5b6675;--line:#e3ded2;--ok:#1e8a4c;--bad:#c0392b;--bg:#f6f4ee}
+ *{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+ header{background:var(--brand);color:#fff;padding:18px 0 16px} .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+ header h1{margin:0;font-size:1.45rem} header p{margin:4px 0 0;opacity:.85}
+ .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+ .panel h3{margin:0 0 8px;font-size:1rem;color:var(--brand)}
+ .chips{display:flex;flex-wrap:wrap;gap:8px}
+ .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+ .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+ .chip small{opacity:.75}
+ .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+ button.main{font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 20px;cursor:pointer}
+ .primary{background:var(--brand);color:#fff} .ghost{background:#fff;border:1.5px solid var(--line)!important}
+ .stage{perspective:1200px;margin:18px 0}
+ .card{position:relative;height:300px;transition:transform .45s;transform-style:preserve-3d;cursor:pointer}
+ .card.flip{transform:rotateY(180deg)}
+ .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:2px solid var(--line);border-radius:18px;
+   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+ .back{transform:rotateY(180deg);border-color:var(--brand)}
+ .front .big{font-size:2rem;font-weight:800;color:var(--brand)}
+ .front .q{font-size:1.25rem;line-height:1.45}
+ .front .hint,.back .tag{position:absolute;top:12px;left:16px;font-size:.78rem;color:var(--muted)}
+ .tap{position:absolute;bottom:12px;font-size:.8rem;color:var(--muted)}
+ .back .big{font-size:1.5rem;font-weight:800;color:var(--brand);margin-bottom:6px}
+ .back .mean{font-size:1.1rem} .back .es{color:var(--muted);margin-top:2px}
+ .back .ex{margin-top:14px;font-style:italic;background:#faf8f2;border-radius:10px;padding:9px 12px;line-height:1.45}
+ .answer{display:flex;gap:12px;justify-content:center}
+ .answer button{flex:1;max-width:220px;font-size:1.05rem}
+ .again{background:#fdecea;color:var(--bad)} .got{background:#e5f5ea;color:var(--ok)}
+ .bar{height:10px;background:#e9e5da;border-radius:99px;overflow:hidden} .bar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+ .stats{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:6px 0}
+ .list{columns:2;font-size:.9rem;margin:6px 0 0;padding-left:18px} .list li{margin:2px 0}
+ .hide{display:none!important}
+ footer{color:var(--muted);font-size:.8rem;text-align:center;padding:24px}
+</style></head><body><style>.__home{display:block;background:#1d6f8c;color:#fff;text-decoration:none;font:600 15px -apple-system,'Segoe UI',Roboto,sans-serif;padding:10px 16px}.__home:active{background:#155a72}.__homebtn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;background:#fff;border:1.5px solid #e3ded2;color:#1f2a37;text-decoration:none}@media print{.__home,.__homebtn{display:none}}</style><a class="__home" href="index.html#diego">← Menu</a>
+<header><div class="wrap"><h1 id="h-title"></h1><p id="h-sub"></p></div></header>
+<main class="wrap">
+ <div class="panel" id="setup">
+  <h3>1 · Choose the cards</h3>
+  <div class="chips" id="decks"></div>
+  <div class="row"><label><input type="checkbox" id="onlyAgain"> Only the cards I didn't know last time (<span id="againCount">0</span>)</label></div>
+  <h3 style="margin-top:14px">2 · Choose the direction</h3>
+  <div class="chips" id="modes">
+   <button class="chip on" data-m="pv">Phrasal verb → meaning</button>
+   <button class="chip" data-m="mean">Meaning → phrasal verb</button>
+   <button class="chip" data-m="gap">Sentence with a gap</button>
+  </div>
+  <div class="row"><button class="main primary" id="start">Start ▶</button><span id="sel" style="color:var(--muted)"></span></div>
+  <p style="color:var(--muted);font-size:.88rem;margin:10px 0 0" id="howto"></p>
+ </div>
+
+ <div id="play" class="hide">
+  <div class="stats"><span id="pos"></span><span id="score"></span></div>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <div class="stage"><div class="card" id="card">
+   <div class="face front"><span class="hint" id="fHint"></span><div id="fMain"></div><span class="tap">Say the answer out loud, then tap to turn the card</span></div>
+   <div class="face back"><span class="tag" id="bTag"></span><div class="big" id="bPV"></div><div class="mean" id="bMean"></div><div class="es" id="bEs"></div><div class="ex" id="bEx"></div></div>
+  </div></div>
+  <div class="answer hide" id="answer"><button class="main again" id="bAgain">😕 Again</button><button class="main got" id="bGot">🙂 I knew it</button></div>
+  <div class="row" style="justify-content:center"><button class="main ghost" id="stop">■ Stop</button></div>
+ </div>
+
+ <div id="end" class="panel hide"></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const T = {"id": "diego-cards-pv-w1", "title": "Flashcards · Phrasal verbs & expressions", "subtitle": "Your book's 65 phrasal verbs + the expressions you missed in the mock", "student": "Diego", "howto": "5 minutes a day. Say the answer <b>out loud</b> before you turn the card, and be honest with <i>Again</i> / <i>I knew it</i>. Cards you miss come back a few cards later, and are saved for the option <i>Only the cards I didn't know</i>. Try the three directions during the week: <b>sentence with a gap</b> is the closest to the exam.", "decks": [{"id": "u12", "name": "Units 1–2", "cards": [{"pv": "cloud over", "mean": "become darker because grey clouds are forming", "es": "nublarse", "ex": "It was sunny in the morning, but it **clouded over** after lunch."}, {"pv": "cover sth up", "mean": "hide the truth about something", "es": "ocultar, tapar", "ex": "The company tried to **cover up** the problem, but a journalist found out."}, {"pv": "end up", "mean": "finally be in a place or situation you didn't plan", "es": "acabar (en/haciendo)", "ex": "We got lost and **ended up** in a tiny village in the mountains."}, {"pv": "give sth up", "mean": "stop doing something you do regularly", "es": "dejar (un hábito)", "ex": "My dad **gave up** coffee last year and feels much better."}, {"pv": "let sb down", "mean": "disappoint someone by not doing what they expected", "es": "decepcionar, fallar", "ex": "I promised to help Ana, and I don't want to **let** her **down**."}, {"pv": "look back on sth", "mean": "think about a time in the past", "es": "recordar, mirar atrás", "ex": "When I **look back on** primary school, I remember the trips most."}, {"pv": "look up to sb", "mean": "admire and respect someone", "es": "admirar", "ex": "My little brother really **looks up to** our cousin, who plays for a basketball team."}, {"pv": "rub off on sb", "mean": "(a quality) begin to affect another person", "es": "pegarse (una cualidad)", "ex": "Her enthusiasm for science has **rubbed off on** the whole class."}, {"pv": "set off", "mean": "start a journey", "es": "salir, ponerse en camino", "ex": "We **set off** at six in the morning to avoid the traffic."}, {"pv": "sum up", "mean": "give a summary of something", "es": "resumir", "ex": "To **sum up**, I think school uniforms have more advantages than disadvantages."}, {"pv": "carry on (with / doing)", "mean": "continue doing something", "es": "continuar, seguir", "ex": "Sorry for interrupting – please **carry on** with your story."}, {"pv": "come up with sth", "mean": "think of an idea or a plan", "es": "ocurrírsele, idear", "ex": "Who **came up with** the idea of a school podcast?"}, {"pv": "go on to do sth", "mean": "do something after you have finished something else", "es": "pasar a hacer algo (después)", "ex": "After winning the junior league, she **went on to** play for the national team."}, {"pv": "grow up", "mean": "change from being a child to being an adult", "es": "crecer, criarse", "ex": "My mum **grew up** in a small town near the coast."}, {"pv": "set sth up", "mean": "start a business or an organisation", "es": "montar, fundar", "ex": "Two students **set up** a recycling club at our school."}, {"pv": "sign up for sth", "mean": "join a course or an organisation", "es": "apuntarse a", "ex": "I've **signed up for** a coding course this summer."}, {"pv": "take sb on", "mean": "start to employ someone", "es": "contratar", "ex": "The shop is **taking on** extra staff for Christmas."}, {"pv": "take sth up", "mean": "start doing something new as a hobby or habit", "es": "empezar (una afición)", "ex": "My grandad **took up** painting when he retired."}, {"pv": "work sth out", "mean": "calculate; find the answer", "es": "calcular, averiguar", "ex": "Can you **work out** how much we each have to pay?"}]}, {"id": "u35", "name": "Units 3–5", "cards": [{"pv": "get on with sb", "mean": "have a friendly relationship with someone", "es": "llevarse bien con", "ex": "I **get on** really well **with** my sister, even though she's older."}, {"pv": "drop sb off", "mean": "take someone somewhere by car and leave them there", "es": "dejar a alguien (en coche)", "ex": "Dad **drops** me **off** at school on his way to work."}, {"pv": "go away", "mean": "leave home for a period of time, e.g. a holiday", "es": "irse (de viaje)", "ex": "We're **going away** for the weekend, so I can't come to the party."}, {"pv": "pick sb up", "mean": "go and collect someone, usually by car", "es": "recoger a alguien", "ex": "Can you **pick** me **up** from training at eight?"}, {"pv": "put sb up", "mean": "let someone stay in your house", "es": "alojar a alguien", "ex": "My aunt **put** us **up** for a week when we visited London."}, {"pv": "see sb off", "mean": "go to a station or airport to say goodbye to someone", "es": "despedir (en la estación/aeropuerto)", "ex": "The whole family went to the airport to **see** my brother **off**."}, {"pv": "take off", "mean": "(a plane) leave the ground", "es": "despegar", "ex": "The plane **took off** an hour late because of the fog."}, {"pv": "touch down", "mean": "(a plane) land", "es": "aterrizar", "ex": "We finally **touched down** in Dublin at midnight."}, {"pv": "catch on", "mean": "become popular or fashionable", "es": "ponerse de moda", "ex": "The new dance quickly **caught on** among teenagers."}, {"pv": "find sth out", "mean": "discover a fact or piece of information", "es": "averiguar, enterarse", "ex": "I need to **find out** what time the match starts."}, {"pv": "get in with sb", "mean": "become involved with a person or group", "es": "juntarse con (un grupo)", "ex": "His parents were worried when he **got in with** an older group of boys."}, {"pv": "hang around (together)", "mean": "spend time together without doing much", "es": "pasar el rato juntos", "ex": "After school we usually **hang around** together in the park."}, {"pv": "leave sb/sth out", "mean": "not include someone or something", "es": "excluir, dejar fuera", "ex": "Don't **leave out** any important details in your report."}, {"pv": "look forward to + -ing", "mean": "feel happy and excited about something in the future", "es": "tener ganas de", "ex": "I'm really **looking forward to** seeing you next week."}, {"pv": "put up with sb/sth", "mean": "accept an annoying situation without complaining", "es": "aguantar, soportar", "ex": "I can't **put up with** this noise any longer!"}, {"pv": "settle in", "mean": "become familiar with a new place, school or job", "es": "adaptarse, instalarse", "ex": "It took me a few weeks to **settle in** at my new school."}, {"pv": "show sth off", "mean": "show something you are proud of so people admire you", "es": "presumir de, lucir", "ex": "He couldn't wait to **show off** his new bike to his friends."}, {"pv": "stand out", "mean": "be easy to see or notice because you are different", "es": "destacar", "ex": "Her bright red coat really **stood out** in the crowd."}, {"pv": "stick with sth", "mean": "continue doing something", "es": "seguir con algo, no abandonar", "ex": "Learning the guitar is hard at first, but **stick with** it!"}, {"pv": "take to sb/sth", "mean": "begin to like someone or something", "es": "coger cariño, aficionarse", "ex": "Our dog immediately **took to** the new baby."}]}, {"id": "u610", "name": "Units 6–10", "cards": [{"pv": "go back on sth", "mean": "not do what you promised", "es": "no cumplir (una promesa)", "ex": "You said you'd help me – you can't **go back on** your word now!"}, {"pv": "put sth off", "mean": "delay doing something you don't want to do", "es": "posponer, aplazar", "ex": "Stop **putting off** your homework and start now."}, {"pv": "turn away from sth", "mean": "stop using or accepting something", "es": "dejar de usar, abandonar", "ex": "Many young people are **turning away from** traditional TV."}, {"pv": "weigh sth up", "mean": "consider the good and bad points before deciding", "es": "sopesar", "ex": "**Weigh up** the pros and cons before you choose a school."}, {"pv": "break down", "mean": "(a machine or vehicle) stop working", "es": "averiarse", "ex": "Our car **broke down** on the motorway."}, {"pv": "clear up", "mean": "(the weather) improve: clouds or rain go away", "es": "despejarse", "ex": "If the weather **clears up**, we'll go to the beach."}, {"pv": "clear sth up", "mean": "make a place tidy", "es": "recoger, ordenar", "ex": "Please **clear up** the kitchen after you finish cooking."}, {"pv": "get by (on / with)", "mean": "have just enough money or knowledge to manage", "es": "arreglárselas", "ex": "I don't speak much French, but I can **get by**."}, {"pv": "get through sth", "mean": "manage to deal with a difficult situation", "es": "superar, pasar (algo difícil)", "ex": "Her friends helped her **get through** a difficult year."}, {"pv": "live on sth", "mean": "have a certain amount of money to pay for what you need", "es": "vivir con (una cantidad)", "ex": "Students often have to **live on** very little money."}, {"pv": "put sb down", "mean": "criticise someone to make them feel stupid", "es": "menospreciar, humillar", "ex": "A good coach never **puts** players **down** in front of the team."}, {"pv": "bring sth back", "mean": "make you remember something", "es": "traer recuerdos", "ex": "This song **brings back** memories of our summer in Italy."}, {"pv": "cram sth into (a time)", "mean": "do a lot of activities in a short time", "es": "meter mucho en poco tiempo", "ex": "We **crammed** five museums **into** two days."}, {"pv": "draw up", "mean": "(a vehicle) arrive somewhere and stop", "es": "detenerse (un vehículo)", "ex": "A taxi **drew up** outside the hotel."}, {"pv": "fish sth out", "mean": "pull something out of a bag or container", "es": "sacar (rebuscando)", "ex": "She **fished** her keys **out** of her bag."}, {"pv": "lash out at sb", "mean": "suddenly try to hit or attack someone (also with words)", "es": "arremeter contra", "ex": "When he's tired, he sometimes **lashes out at** his little brother."}, {"pv": "set time aside", "mean": "keep time free for a particular purpose", "es": "reservar tiempo", "ex": "I **set aside** an hour every evening for revision."}, {"pv": "turn up", "mean": "arrive or appear, often unexpectedly", "es": "aparecer, presentarse", "ex": "Only five people **turned up** to the meeting."}, {"pv": "break up", "mean": "(a band or couple) separate", "es": "separarse", "ex": "My favourite band **broke up** after their last album."}, {"pv": "fall for sth", "mean": "like something immediately and want to have it", "es": "enamorarse de algo", "ex": "As soon as we saw the puppy, we **fell for** it."}, {"pv": "fall out (with sb)", "mean": "stop being friends after a disagreement", "es": "enfadarse, pelearse", "ex": "Marta and Lucía **fell out** over a silly message."}, {"pv": "make up (with sb)", "mean": "become friends again after a disagreement", "es": "hacer las paces", "ex": "They **made up** the next day and laughed about it."}, {"pv": "stay out", "mean": "not come home, especially until late", "es": "quedarse fuera (hasta tarde)", "ex": "My parents don't let me **stay out** after ten."}, {"pv": "stick to sth", "mean": "obey rules or follow a plan", "es": "cumplir, ceñirse a", "ex": "If you **stick to** the plan, you'll finish on time."}, {"pv": "pick sb/sth up", "mean": "lift someone or something from a surface", "es": "coger, levantar (del suelo)", "ex": "Please **pick up** your clothes from the floor."}, {"pv": "take up (time / space)", "mean": "use or fill an amount of time or space", "es": "ocupar", "ex": "The new sofa **takes up** half the living room."}]}, {"id": "exam", "name": "Exam expressions", "cards": [{"pv": "earn money", "mean": "get money by working", "es": "ganar dinero (trabajando)", "ex": "She **earns** some pocket money by walking dogs."}, {"pv": "pour in", "mean": "arrive in large numbers", "es": "llegar en avalancha", "ex": "After the video went viral, orders started to **pour in**."}, {"pv": "fall behind (with sth)", "mean": "not do something as fast as you should", "es": "retrasarse (con algo)", "ex": "I was ill for a week and **fell behind with** my homework."}, {"pv": "manage your time", "mean": "organise your time well", "es": "organizar tu tiempo", "ex": "If you **manage** your **time** well, you'll have time for sport too."}, {"pv": "turn sth down", "mean": "refuse an offer or invitation", "es": "rechazar", "ex": "He **turned down** the offer because the job was too far away."}, {"pv": "as you go along", "mean": "while you are doing something, little by little", "es": "sobre la marcha", "ex": "Don't plan everything – you can learn **as you go along**."}, {"pv": "rule sth out", "mean": "decide that something is not possible", "es": "descartar", "ex": "The doctor **ruled out** a broken bone."}, {"pv": "do sb a favour", "mean": "help someone", "es": "hacer un favor", "ex": "Could you **do** me **a favour** and water my plants?"}, {"pv": "get used to + -ing", "mean": "become familiar with something new (to = preposition)", "es": "acostumbrarse a", "ex": "I'm slowly **getting used to waking** up early."}, {"pv": "there's no point + -ing", "mean": "it's useless to do something", "es": "no tiene sentido", "ex": "**There's no point arguing** – the decision is made."}, {"pv": "despite / in spite of + noun", "mean": "although (followed by a noun or -ing)", "es": "a pesar de", "ex": "**Despite** the rain, the match went ahead."}, {"pv": "as a result", "mean": "because of this (a consequence)", "es": "como resultado", "ex": "He trained every day. **As a result**, he won the race."}, {"pv": "so + adjective/much + that", "mean": "to such a degree that… (a consequence)", "es": "tan/tanto… que", "ex": "The film was **so** long **that** I fell asleep."}, {"pv": "switch sth off", "mean": "turn off (a light, phone, machine)", "es": "apagar", "ex": "Please **switch off** your phones before the exam starts."}, {"pv": "thank sb for sth", "mean": "say thank you for something", "es": "agradecer algo a alguien", "ex": "I want to **thank** you **for** your help."}]}]};
+const $ = s => document.querySelector(s);
+const KEY = "cards-" + T.id;
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+S.st = S.st || {}; S.decks = S.decks || [T.decks[0].id]; S.mode = S.mode || "pv";
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+$("#h-title").textContent = T.title; $("#h-sub").textContent = T.subtitle || ""; document.title = T.title;
+$("#foot").textContent = `${T.student} · ${T.title}`;
+$("#howto").innerHTML = T.howto || "";
+const CARDS = []; T.decks.forEach(d => d.cards.forEach((c, i) => CARDS.push(Object.assign({deck:d.id, deckName:d.name, key:d.id+":"+i}, c))));
+const againKeys = () => CARDS.filter(c => S.st[c.key] === "again").map(c => c.key);
+
+// setup
+function renderDecks(){
+  $("#decks").innerHTML = T.decks.map(d => {
+    const known = d.cards.filter((c,i) => S.st[d.id+":"+i] === "got").length;
+    return `<button class="chip ${S.decks.includes(d.id)?"on":""}" data-d="${d.id}">${d.name} <small>${known}/${d.cards.length} ✓</small></button>`; }).join("");
+  $("#decks").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const id = b.dataset.d; S.decks = S.decks.includes(id) ? S.decks.filter(x => x !== id) : [...S.decks, id]; save(); renderDecks(); });
+  $("#againCount").textContent = againKeys().length;
+  $("#sel").textContent = `${pool().length} cards`;
+}
+document.querySelectorAll("#modes .chip").forEach(b => {
+  b.classList.toggle("on", b.dataset.m === S.mode);
+  b.onclick = () => { S.mode = b.dataset.m; save(); document.querySelectorAll("#modes .chip").forEach(x => x.classList.toggle("on", x === b)); };
+});
+$("#onlyAgain").onchange = () => renderDecks();
+function pool(){
+  let p = CARDS.filter(c => S.decks.includes(c.deck));
+  if ($("#onlyAgain").checked) p = CARDS.filter(c => S.st[c.key] === "again");
+  return p;
+}
+renderDecks();
+
+// play
+let Q = [], cur = null, done = 0, total = 0, got = 0, missed = new Set();
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const gapIt = c => c.ex.replace(/\*\*(.+?)\*\*/g, m => "_".repeat(8));
+const boldIt = s => s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+$("#start").onclick = () => {
+  Q = shuffle(pool().slice()); if (!Q.length) { alert("Choose at least one group of cards."); return; }
+  total = Q.length; done = 0; got = 0; missed = new Set();
+  $("#setup").classList.add("hide"); $("#end").classList.add("hide"); $("#play").classList.remove("hide"); next();
+};
+function next(){
+  if (!Q.length) return finish();
+  cur = Q.shift(); const c = cur;
+  $("#card").classList.remove("flip"); $("#answer").classList.add("hide");
+  setTimeout(() => {
+    const m = S.mode;
+    $("#fHint").textContent = c.deckName;
+    $("#fMain").innerHTML = m === "pv" ? `<div class="big">${c.pv}</div>`
+      : m === "mean" ? `<div class="q">${c.mean}</div><div style="color:var(--muted);margin-top:8px">Which phrasal verb / expression?</div>`
+      : `<div class="q">${gapIt(c)}</div><div style="color:var(--muted);margin-top:8px">Complete with the right form</div>`;
+    $("#bTag").textContent = c.deckName; $("#bPV").textContent = c.pv; $("#bMean").textContent = c.mean;
+    $("#bEs").textContent = c.es ? "🇪🇸 " + c.es : ""; $("#bEx").innerHTML = boldIt(c.ex);
+  }, 180);
+  $("#pos").textContent = `Card ${done + 1} · ${Q.length + 1} left`;
+  $("#score").textContent = `🙂 ${got}  ·  😕 ${missed.size}`;
+  $("#prog").style.width = (done / total * 100) + "%";
+}
+$("#card").onclick = () => { $("#card").classList.toggle("flip"); $("#answer").classList.remove("hide"); };
+$("#bGot").onclick = () => { if (!missed.has(cur.key)) { S.st[cur.key] = "got"; got++; } done++; save(); next(); };
+$("#bAgain").onclick = () => { S.st[cur.key] = "again"; missed.add(cur.key); save(); Q.splice(Math.min(3, Q.length), 0, cur); next(); };
+$("#stop").onclick = () => finish();
+function finish(){
+  $("#play").classList.add("hide"); $("#setup").classList.remove("hide"); renderDecks();
+  const miss = CARDS.filter(c => missed.has(c.key));
+  const e = $("#end"); e.classList.remove("hide");
+  e.innerHTML = `<h3>Well done! 🎉</h3><p><b>${got}</b> cards known first time · <b>${miss.length}</b> to review.</p>
+   ${miss.length ? `<p>Review these (they are saved in <i>Only the cards I didn't know</i>):</p><ul class="list">${miss.map(c => `<li><b>${c.pv}</b> – ${c.mean}</li>`).join("")}</ul>` : ""}
+   <div class="row"><button class="main primary" id="share">📤 Send results</button></div>`;
+  const rep = [`📇 ${T.student} · ${T.title}`, `📅 ${new Date().toISOString().slice(0,10)} · mode: ${S.mode}`,
+    `Known first time: ${got}/${total}`, miss.length ? `To review: ${miss.map(c => c.pv).join("; ")}` : "To review: nothing"].join("\n");
+  $("#share").onclick = async () => {
+    try { if (navigator.share) { await navigator.share({title: T.title, text: rep}); return; } } catch(err) { if (err.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(rep); alert("Results copied."); } catch(err) { prompt("Copy the results:", rep); }
+  };
+  e.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body></html>

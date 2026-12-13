@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study · Day 2 · Open cloze method · Diego</title>
+<style>
+  :root{--ink:#1f2a37;--muted:#5b6675;--bg:#f6f4ee;--card:#fff;--line:#e3ded2;--brand:#2b4c7e;--brand-soft:#e6edf7;--ok:#1e8a4c;--ok-soft:#e5f5ea;--bad:#c0392b;--bad-soft:#fbe9e7;--accent:#f2b33d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:26px 20px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header h1{margin:0 0 4px;font-size:1.7rem}
+  header p{margin:0;opacity:.88}
+  .student{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .student input{padding:8px 12px;border-radius:8px;border:0;font-size:1rem;min-width:180px}
+  .timer{margin-left:auto;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums}
+  .timer.over{background:var(--accent);color:var(--ink)}
+  .intro{font-size:.95rem;color:var(--muted);margin:16px 0 0}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  nav.toc a{font-size:.85rem;text-decoration:none;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:999px}
+  section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  section.part h2{margin:0 0 6px;font-size:1.2rem;color:var(--brand)}
+  .rubric{font-size:.95rem;font-weight:500;margin:0 0 10px}
+  .tip{font-size:.88rem;color:var(--muted);background:#faf8f2;border-left:4px solid var(--accent);padding:8px 12px;border-radius:6px;margin:8px 0 12px}
+  .example{font-size:.88rem;color:var(--muted);margin:0 0 8px}
+  .text-box{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:8px 0 14px;line-height:1.85}
+  .text-box h3{margin:0 0 8px;text-align:center;font-family:Georgia,serif}
+  .text-box p{margin:0 0 10px}
+  .gap{display:inline-block;min-width:64px;border-bottom:2px solid var(--ink);text-align:center;font-weight:700;color:var(--brand);padding:0 4px;line-height:1.3}
+  .q{padding:12px 0;border-top:1px dashed var(--line)}
+  .q:first-of-type{border-top:0}
+  .stem{font-weight:500;margin-bottom:8px}
+  .n{display:inline-block;min-width:30px;color:var(--muted);font-weight:700}
+  .ctx{font-style:italic;color:var(--muted)}
+  .opts{display:flex;flex-direction:column;gap:6px;padding-left:30px}
+  .opts.row{flex-direction:row;flex-wrap:wrap}
+  .opts label{border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;user-select:none;background:#fff;display:flex;gap:8px;align-items:baseline}
+  .opts label b{color:var(--muted)}
+  .opts input{display:none}
+  .opts label.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
+  .opts label.right{border-color:var(--ok);background:var(--ok-soft)}
+  .opts label.wrong{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+  .tin{padding-left:30px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tin input{font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;min-width:220px;text-transform:uppercase}
+  .tin .base{font-weight:700;letter-spacing:.5px;color:var(--brand)}
+  .tin input.right{border-color:var(--ok);background:var(--ok-soft)}
+  .tin input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .kwt .first{margin-bottom:4px}
+  .kwt .key{font-weight:800;letter-spacing:1px;margin:2px 0 6px 30px}
+  .kwt .second{padding-left:30px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .kwt .second input{flex:1;min-width:200px}
+  .why{display:none;padding-left:30px;margin-top:8px;font-size:.88rem;color:var(--muted)}
+  .checked .why{display:block}
+  .q.ok .why::before{content:"✔ ";color:var(--ok);font-weight:700}
+  .q.ko .why::before{content:"✘ ";color:var(--bad);font-weight:700}
+  .q.partial .why::before{content:"½ ";color:#b9770e;font-weight:700}
+  .q.empty .why::before{content:"– ";font-weight:700}
+  .acc{display:block;margin-top:3px}
+  .override{margin-left:6px;font-size:.78rem;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .audio{display:flex;gap:10px;align-items:center;margin:4px 0 8px 30px;flex-wrap:wrap}
+  .audio button{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer}
+  .audio button:disabled{background:#9aa3ad;cursor:not-allowed}
+  .audio small{color:var(--muted)}
+  .script{display:none;margin:8px 0 0 30px;font-size:.86rem;background:#faf8f2;border-radius:8px;padding:8px 12px}
+  .checked .script{display:block}
+  .bar{position:sticky;bottom:0;background:rgba(246,244,238,.96);backdrop-filter:blur(4px);border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
+  .bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button.main{font:inherit;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600}
+  .primary{background:var(--brand);color:#fff}
+  .ghost{background:#fff;border:1.5px solid var(--line)!important;color:var(--ink)}
+  .progress{margin-left:auto;color:var(--muted);font-size:.9rem}
+  #result{display:none;background:var(--card);border:2px solid var(--brand);border-radius:14px;padding:20px 22px;margin:18px 0}
+  #result h2{margin:0 0 6px}
+  .score-big{font-size:2.3rem;font-weight:800;color:var(--brand)}
+  table.br{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+  table.br td{padding:6px 4px;border-bottom:1px solid var(--line)}
+  table.br td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+  .meter{height:8px;background:#eee;border-radius:99px;overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
+  .meter i{display:block;height:100%;background:var(--ok)}
+  .note{font-size:.85rem;color:var(--muted)}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px}
+</style>
+</head>
+<body><style>.__home{display:block;background:#1d6f8c;color:#fff;text-decoration:none;font:600 15px -apple-system,'Segoe UI',Roboto,sans-serif;padding:10px 16px}.__home:active{background:#155a72}.__homebtn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;background:#fff;border:1.5px solid #e3ded2;color:#1f2a37;text-decoration:none}@media print{.__home,.__homebtn{display:none}}</style><a class="__home" href="index.html#diego">← Menu</a>
+<header><div class="wrap">
+  <h1 id="h-title"></h1><p id="h-sub"></p>
+  <div class="student"><input id="name" placeholder="Your name…"><input id="date" type="date"><span class="timer" id="timer"></span></div>
+</div></header>
+<main class="wrap">
+  <p class="intro" id="intro"></p>
+  <nav class="toc" id="toc"></nav>
+  <div id="result"></div>
+  <div id="parts"></div>
+</main>
+<div class="bar"><div class="wrap"><a class="__homebtn" href="index.html#diego">🏠 Menu</a>
+  <button class="main primary" id="check">Check my answers ✔</button>
+  <button class="main ghost" id="reset">Start again</button>
+  <span class="progress" id="progress"></span>
+</div></div>
+<footer id="foot"></footer>
+
+<script>
+const T = {"id": "diego-study-w1-d2", "title": "Study · Day 2 · Open cloze method", "subtitle": "Week 1 · Use of English Part 2, step by step · 30 questions", "student": "Diego", "minutes": 20, "exam": false, "intro": "Today: <b>Part 2 (open cloze)<\/b>, with the method on page 2 of your study sheet.<br>Step 1: say <b>what type of word<\/b> is missing. Step 2: choose between two words. Step 3: write the word with a clue. Step 4: a real Part 2 text, with no help.<br>Remember: the missing word is almost always a <b>small grammar word<\/b>.", "sections": [{"id": "a", "title": "Step 1 · What type of word is missing?", "rubric": "For questions 1-6, don't write the word. Just decide what <b>type<\/b> of word is missing.", "tip": "Look at the words <b>just before and just after<\/b> the gap. A participle after the gap → auxiliary. A noun + verb with no subject → relative. <i>than<\/i> → comparison.", "items": [{"n": 1, "type": "mc", "stem": "My grandparents ______ lived in this village all their lives.", "options": ["auxiliary verb", "preposition", "relative pronoun", "linker"], "answer": 0, "points": 1, "topic": "Open cloze: word types", "why": "Después del hueco hay un <b>participio<\/b> (<i>lived<\/i>) y <i>all their lives<\/i> llega hasta hoy → auxiliar del present perfect: <b>have<\/b>."}, {"n": 2, "type": "mc", "stem": "The girl ______ won the competition is in my class.", "options": ["quantifier", "relative pronoun", "auxiliary verb", "preposition"], "answer": 1, "points": 1, "topic": "Open cloze: word types", "why": "Sustantivo (<i>the girl<\/i>) + verbo sin sujeto (<i>won<\/i>) → <b>relativo<\/b>: <i>who/that<\/i>."}, {"n": 3, "type": "mc", "stem": "I'm not very interested ______ football.", "options": ["linker", "comparison word", "preposition", "quantifier"], "answer": 2, "points": 1, "topic": "Open cloze: word types", "why": "Adjetivo + preposición fija: <i>interested <b>in<\/b><\/i>."}, {"n": 4, "type": "mc", "stem": "There weren't ______ people at the concert, so we got great seats.", "options": ["quantifier", "relative pronoun", "auxiliary verb", "linker"], "answer": 0, "points": 1, "topic": "Open cloze: word types", "why": "Delante de un sustantivo plural (<i>people<\/i>), en negativa → <b>cuantificador<\/b>: <i>many<\/i>."}, {"n": 5, "type": "mc", "stem": "______ the bad weather, we really enjoyed the trip.", "options": ["preposition", "auxiliary verb", "linker", "relative pronoun"], "answer": 2, "points": 1, "topic": "Open cloze: word types", "why": "Une dos ideas que contrastan (mal tiempo ↔ lo pasamos bien) → <b>linker<\/b>: <i>Despite<\/i>."}, {"n": 6, "type": "mc", "stem": "My new phone is much faster ______ my old one.", "options": ["quantifier", "comparison word", "auxiliary verb", "relative pronoun"], "answer": 1, "points": 1, "topic": "Open cloze: word types", "why": "Comparativo (<i>faster<\/i>) → <b>than<\/b>."}]}, {"id": "b", "title": "Step 2 · Choose between two", "rubric": "For questions 7-14, choose the word which fits the gap.", "tip": "Both words are the same type, so now think about <b>grammar<\/b>: countable or uncountable? Place or thing? Contrast or cause?", "items": [{"n": 7, "type": "mc", "stem": "Have you ever been ______ Scotland?", "options": ["to", "in"], "answer": 0, "points": 1, "topic": "Prepositions", "why": "<b>been to<\/b> + lugar = haber ido/estado. <i>Been in<\/i> se usa para tiempo dentro de un sitio (<i>I've been in Spain for 3 years<\/i>)."}, {"n": 8, "type": "mc", "stem": "This is the café ______ we met for the first time.", "options": ["which", "where"], "answer": 1, "points": 1, "topic": "Relative clauses", "why": "Lugar + sujeto y verbo completos (<i>we met<\/i>) → <b>where<\/b>. <i>Which<\/i> necesitaría <i>in which<\/i>."}, {"n": 9, "type": "mc", "stem": "We didn't have ______ time to finish the project.", "options": ["many", "much"], "answer": 1, "points": 1, "topic": "Quantifiers", "why": "<i>time<\/i> es incontable → <b>much<\/b>."}, {"n": 10, "type": "mc", "stem": "It was ______ a hot day that we stayed indoors.", "options": ["so", "such"], "answer": 1, "points": 1, "topic": "so / such / too / enough", "why": "<b>such + a + adjetivo + sustantivo + that<\/b>. <i>So<\/i> va sin sustantivo: <i>so hot that<\/i>."}, {"n": 11, "type": "mc", "stem": "The match was cancelled ______ it was raining heavily.", "options": ["because", "despite"], "answer": 0, "points": 1, "topic": "Linkers (despite, although, as a result)", "why": "Es una <b>causa<\/b>, no un contraste → <b>because<\/b>. Además <i>despite<\/i> no va con sujeto + verbo."}, {"n": 12, "type": "mc", "stem": "She ______ been studying for hours when I called her.", "options": ["has", "had"], "answer": 1, "points": 1, "topic": "Auxiliary verbs", "why": "Hasta un momento del <b>pasado<\/b> (<i>when I called<\/i>) → past perfect continuous: <b>had<\/b> been studying."}, {"n": 13, "type": "mc", "stem": "______ is important to drink water when you exercise.", "options": ["It", "There"], "answer": 0, "points": 1, "topic": "it / there", "why": "<b>It is<\/b> + adjetivo + <i>to<\/i>… <i>There is/are<\/i> es para decir que algo existe."}, {"n": 14, "type": "mc", "stem": "The museum was visited ______ over a million people last year.", "options": ["by", "from"], "answer": 0, "points": 1, "topic": "Passive", "why": "En la pasiva, quién hace la acción va con <b>by<\/b>."}]}, {"id": "c", "title": "Step 3 · Write it (with a clue)", "rubric": "For questions 15-22, write ONE word in each gap. The clue in brackets tells you the type of word.", "tip": "One word only, and <b>no contractions<\/b>. Check the spelling before you go on.", "items": [{"n": 15, "type": "text", "stem": "My little brother ______ never been on a plane. <i>(auxiliary)<\/i>", "accept": ["has"], "points": 1, "topic": "Auxiliary verbs", "why": "Present perfect con <i>he<\/i>: <b>has<\/b> + <i>never been<\/i>."}, {"n": 16, "type": "text", "stem": "That's the man ______ dog bit me! <i>(relative: possession)<\/i>", "accept": ["whose"], "points": 1, "topic": "Relative clauses", "why": "El perro <i>del<\/i> hombre → posesión: <b>whose<\/b>."}, {"n": 17, "type": "text", "stem": "I'm really looking forward ______ the holidays. <i>(preposition)<\/i>", "accept": ["to"], "points": 1, "topic": "Prepositions", "why": "<b>look forward to<\/b> + sustantivo o <i>-ing<\/i>."}, {"n": 18, "type": "text", "stem": "There are too ______ cars in the city centre. <i>(quantifier)<\/i>", "accept": ["many"], "points": 1, "topic": "Quantifiers", "why": "<i>cars<\/i> es contable plural → <b>too many<\/b>."}, {"n": 19, "type": "text", "stem": "______ though he was exhausted, he finished the race. <i>(linker)<\/i>", "accept": ["even"], "points": 1, "topic": "Linkers (despite, although, as a result)", "why": "<b>Even though<\/b> = aunque (más fuerte que <i>although<\/i>)."}, {"n": 20, "type": "text", "stem": "This exercise is ______ difficult than the last one. <i>(comparison)<\/i>", "accept": ["more", "less"], "points": 1, "topic": "Comparatives", "why": "<i>than<\/i> después → comparativo de adjetivo largo: <b>more<\/b> (o <i>less<\/i>) difficult."}, {"n": 21, "type": "text", "stem": "Please switch ______ the lights when you leave the room. <i>(particle)<\/i>", "accept": ["off"], "points": 1, "topic": "Phrasal verbs", "why": "<b>switch off<\/b> = apagar."}, {"n": 22, "type": "text", "stem": "______ are lots of things to do in my town at the weekend. <i>(it / there)<\/i>", "accept": ["there"], "points": 1, "topic": "it / there", "why": "Decir que algo existe: <b>There are<\/b> + plural."}]}, {"id": "d", "title": "Step 4 · Exam format", "rubric": "For questions 23-30, read the text below and think of the word which best fits each gap. Use only one word in each gap. There is an example at the beginning (0).", "tip": "Now use the whole method alone: read the text first, then decide the <b>type<\/b> of each word in your head before you write.", "textTitle": "Cleaning Up the Coast", "text": "<p>When fifteen-year-old Lucas Moreno moved to a small town on the coast, he was shocked [[0]] the amount of plastic on the beach, so he decided to do something about it. Since then, he [[23]] organised a beach clean-up every month for volunteers [[24]] want to help.<\/p><p>At first, only a [[25]] friends came along. [[26]], after a local newspaper wrote about him, more and more people started to join in. Today the beach is much cleaner [[27]] it was two years ago, and Lucas is very proud [[28]] what they have achieved.<\/p><p>[[29]] isn't always easy to find time between school and football training, but Lucas says it is worth it. He hopes that teenagers in other towns will set [[30]] similar groups.<\/p>", "example": "0 = BY", "items": [{"n": 23, "type": "text", "accept": ["has"], "points": 1, "topic": "Auxiliary verbs", "why": "Después hay un participio (<i>organised<\/i>) y <i>Since then<\/i> → present perfect: <b>has<\/b>."}, {"n": 24, "type": "text", "accept": ["who", "that"], "points": 1, "topic": "Relative clauses", "why": "<i>volunteers<\/i> + verbo sin sujeto (<i>want<\/i>) → relativo de persona: <b>who/that<\/b>."}, {"n": 25, "type": "text", "accept": ["few"], "points": 1, "topic": "Quantifiers", "why": "<i>only a … friends<\/i> (contable plural) → <b>a few<\/b>."}, {"n": 26, "type": "text", "accept": ["however"], "points": 1, "topic": "Linkers (despite, although, as a result)", "why": "Contraste entre frases, seguido de coma → <b>However<\/b>."}, {"n": 27, "type": "text", "accept": ["than"], "points": 1, "topic": "Comparatives", "why": "Comparativo (<i>cleaner<\/i>) → <b>than<\/b>."}, {"n": 28, "type": "text", "accept": ["of"], "points": 1, "topic": "Prepositions", "why": "Adjetivo + preposición: <b>proud of<\/b>."}, {"n": 29, "type": "text", "accept": ["it"], "points": 1, "topic": "it / there", "why": "<b>It<\/b> isn't easy <b>to<\/b> find… (<i>it<\/i> + adjetivo + infinitivo)."}, {"n": 30, "type": "text", "accept": ["up"], "points": 1, "topic": "Phrasal verbs", "why": "<b>set up<\/b> = crear, montar (un grupo, un negocio). Está en tu lista (Unit 2)."}]}]};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s ?? "").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]+$/,"").replace(/\s+/g," ").trim();
+const LET = "ABCDEFGH";
+const KEY = "quiz-" + T.id;
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+S.ans = S.ans || {}; S.over = S.over || {}; S.plays = S.plays || {};
+
+document.title = T.title + " · " + T.student;
+$("#h-title").textContent = T.title;
+$("#h-sub").textContent = T.subtitle || "";
+$("#intro").innerHTML = T.intro || "";
+$("#foot").textContent = `${T.student} · ${T.title}`;
+
+// ---------- speech ----------
+let VOICES = [];
+function loadVoices(){ VOICES = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang)); }
+if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(kind){
+  if (!VOICES.length) return null;
+  const gb = VOICES.filter(v => /en[-_]GB/i.test(v.lang));
+  const pool = gb.length ? gb : VOICES;
+  const fem = /female|woman|serena|kate|libby|sonia|hazel|susan|martha|stephanie|samantha|karen|moira|tessa|fiona|emma|amy|olivia/i;
+  const mal = /male|man|daniel|george|ryan|arthur|oliver|thomas|alex|fred|rishi|james|brian|guy|harry/i;
+  if (kind === "F") return pool.find(v => fem.test(v.name) && !/\bmale\b/i.test(v.name)) || pool[0];
+  if (kind === "M") return pool.find(v => mal.test(v.name) && !/female/i.test(v.name)) || pool[Math.min(1,pool.length-1)];
+  return pool.find(v => mal.test(v.name)) || pool[0];
+}
+function speak(lines, onEnd){
+  if (!window.speechSynthesis){ alert("This browser cannot play the audio (no speech synthesis)."); return; }
+  speechSynthesis.cancel(); loadVoices();
+  lines.forEach((l, i) => {
+    const u = new SpeechSynthesisUtterance(l.t);
+    const v = pickVoice(l.v); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+    u.rate = l.v === "N" ? 0.95 : 0.98; u.pitch = l.v === "F" ? 1.1 : (l.v === "M" ? 0.9 : 1);
+    if (i === lines.length - 1) u.onend = onEnd;
+    speechSynthesis.speak(u);
+  });
+}
+function audioBlock(id, audio){
+  const plays = S.plays[id] || 0;
+  return `<div class="audio" data-aid="${id}"><button type="button" ${plays>=2?"disabled":""}>▶ Play</button><small>${plays}/2 plays</small></div>
+          <div class="script">${audio.lines.map(l => `<div><b>${l.v==="N"?"":l.v==="F"?"Female:":"Male:"}</b> ${esc(l.t)}</div>`).join("")}</div>`;
+}
+const AUDIO = {};
+
+// ---------- render ----------
+let maxPoints = 0;
+const parts = $("#parts");
+T.sections.forEach(sec => {
+  const el = document.createElement("section");
+  el.className = "part"; el.id = sec.id;
+  let h = `<h2>${esc(sec.title)}</h2>`;
+  if (sec.rubric) h += `<p class="rubric">${sec.rubric}</p>`;
+  if (sec.tip) h += `<div class="tip">${sec.tip}</div>`;
+  if (sec.audio) { AUDIO[sec.id] = sec.audio; h += audioBlock(sec.id, sec.audio); }
+  if (sec.example) h += `<p class="example">Example: ${esc(sec.example)}</p>`;
+  if (sec.text) {
+    const body = sec.text.replace(/\[\[(\d+)\]\]/g, (_, n) => n === "0" ? `<span class="gap">(0)</span>` : `<span class="gap" id="gap-${n}">(${n})</span>`);
+    h += `<div class="text-box">${sec.textTitle ? `<h3>${esc(sec.textTitle)}</h3>` : ""}${body}</div>`;
+  }
+  el.innerHTML = h;
+  sec.items.forEach(it => {
+    maxPoints += it.points || 1;
+    const d = document.createElement("div");
+    d.className = "q " + it.type; d.dataset.n = it.n;
+    let q = "";
+    if (it.audio) { AUDIO["i"+it.n] = it.audio; }
+    if (it.type === "mc") {
+      const lab = it.context ? `<span class="ctx">${esc(it.context)}</span><br>` : "";
+      q += `<div class="stem"><span class="n">${it.n}</span>${lab}${it.stem || (sec.text ? "" : "")}</div>`;
+      if (it.audio) q += audioBlock("i"+it.n, it.audio);
+      const short = it.options.every(o => o.length <= 22);
+      q += `<div class="opts ${short ? "row" : ""}">${it.options.map((o,k) =>
+        `<label><input type="radio" name="q${it.n}" value="${k}"><b>${LET[k]}</b><span>${o}</span></label>`).join("")}</div>`;
+    } else if (it.type === "text") {
+      q += `<div class="stem"><span class="n">${it.n}</span>${it.stem || ""}</div>
+            <div class="tin"><input name="q${it.n}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="answer">${it.base ? `<span class="base">${esc(it.base)}</span>` : ""}</div>`;
+    } else if (it.type === "kwt") {
+      q += `<div class="stem first"><span class="n">${it.n}</span>${esc(it.first)}</div>
+            <div class="key">${esc(it.key)}</div>
+            <div class="second">${esc(it.before)} <input name="q${it.n}" autocomplete="off" autocapitalize="characters" spellcheck="false" class="tin-in" style="font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;text-transform:uppercase"> ${esc(it.after)}</div>`;
+    }
+    q += `<div class="why">${it.why || ""}${it.accept ? `<span class="acc">Accepted: <b>${it.accept.map(esc).join(" / ")}</b></span>` : ""}</div>`;
+    d.innerHTML = q;
+    el.appendChild(d);
+  });
+  parts.appendChild(el);
+  $("#toc").insertAdjacentHTML("beforeend", `<a href="#${sec.id}">${esc(sec.title.split("·")[0].trim())}</a>`);
+});
+
+// audio buttons
+document.querySelectorAll(".audio").forEach(a => {
+  const id = a.dataset.aid, btn = a.querySelector("button"), lbl = a.querySelector("small");
+  btn.onclick = () => {
+    if ((S.plays[id]||0) >= 2) return;
+    btn.disabled = true; btn.textContent = "🔊 Playing…";
+    speak(AUDIO[id].lines, () => {
+      S.plays[id] = (S.plays[id]||0) + 1; save();
+      lbl.textContent = `${S.plays[id]}/2 plays`;
+      btn.textContent = "▶ Play again"; btn.disabled = S.plays[id] >= 2;
+    });
+    if (!S.start) { S.start = Date.now(); save(); }
+  };
+});
+
+// restore + listeners
+function gapText(n, v){ const g = document.getElementById("gap-"+n); if (g) g.textContent = v ? `(${n}) ${v}` : `(${n})`; }
+const ITEMS = {}; T.sections.forEach(s => s.items.forEach(it => ITEMS[it.n] = Object.assign({sec:s.id}, it)));
+Object.values(ITEMS).forEach(it => {
+  const name = "q" + it.n, saved = S.ans[it.n];
+  if (it.type === "mc") {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      if (saved !== undefined && +r.value === saved) { r.checked = true; r.parentElement.classList.add("sel"); gapText(it.n, it.options[saved]); }
+      r.addEventListener("change", () => {
+        if (S.done) return;
+        r.closest(".opts").querySelectorAll("label").forEach(l => l.classList.remove("sel"));
+        r.parentElement.classList.add("sel");
+        S.ans[it.n] = +r.value; if (!S.start) S.start = Date.now(); save(); gapText(it.n, it.options[+r.value]); progress();
+      });
+    });
+  } else {
+    const inp = document.querySelector(`input[name="${name}"]`);
+    if (saved !== undefined) { inp.value = saved; gapText(it.n, saved.toUpperCase()); }
+    inp.addEventListener("input", () => {
+      if (S.done) return;
+      S.ans[it.n] = inp.value; if (!S.start) S.start = Date.now(); save(); gapText(it.n, inp.value.toUpperCase()); progress();
+    });
+  }
+});
+const total = Object.keys(ITEMS).length;
+function progress(){ const n = Object.values(S.ans).filter(v => v !== "" && v !== undefined).length; $("#progress").textContent = `${n} / ${total} answered`; }
+progress();
+
+// timer
+const LIMIT = (T.minutes || 20) * 60;
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+const elapsed = () => S.start ? Math.floor(((S.end || Date.now()) - S.start)/1000) : 0;
+function tick(){ const e = elapsed(); $("#timer").textContent = `⏱ ${fmt(e)} / ${fmt(LIMIT)}`; $("#timer").classList.toggle("over", e > LIMIT); }
+setInterval(tick, 1000); tick();
+
+const nameEl = $("#name"), dateEl = $("#date");
+nameEl.value = S.name || T.student; dateEl.value = S.date || new Date().toISOString().slice(0,10);
+nameEl.oninput = e => { S.name = e.target.value; save(); };
+dateEl.onchange = e => { S.date = e.target.value; save(); };
+
+// ---------- marking ----------
+function scoreItem(it){
+  const a = S.ans[it.n];
+  if (S.over[it.n] !== undefined) return S.over[it.n];
+  if (a === undefined || a === "") return null;
+  if (it.type === "mc") return a === it.answer ? (it.points||1) : 0;
+  return it.accept.map(norm).includes(norm(a)) ? (it.points||1) : 0;
+}
+const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };
+const ansText = it => { const a = S.ans[it.n]; if (a === undefined || a === "") return "(blank)";
+  return it.type === "mc" ? `${LET[a]} ${plain(it.options[a])}` : String(a); };
+const rightText = it => it.type === "mc" ? `${LET[it.answer]} ${plain(it.options[it.answer])}` : it.accept[0];
+let REPORT = "";
+function mark(){
+  let got = 0; const rows = [], topics = {}, wrong = [];
+  T.sections.forEach(sec => {
+    let sg = 0, sm = 0;
+    sec.items.forEach(it => {
+      const p = it.points || 1; sm += p;
+      const s = scoreItem(it); sg += s || 0;
+      const tp = it.topic || sec.title.split("·").pop().trim();
+      const t = topics[tp] = topics[tp] || {n:0, bad:0};
+      t.n++; if (!(s >= p)) { t.bad++; wrong.push(it); }
+      const d = document.querySelector(`.q[data-n="${it.n}"]`);
+      d.classList.add("checked"); d.classList.remove("ok","ko","partial","empty");
+      d.classList.add(s === null ? "empty" : s >= p ? "ok" : s > 0 ? "partial" : "ko");
+      if (it.type === "mc") {
+        d.querySelectorAll("label").forEach(l => {
+          const v = +l.querySelector("input").value; l.querySelector("input").disabled = true;
+          l.classList.toggle("right", v === it.answer);
+          l.classList.toggle("wrong", S.ans[it.n] === v && v !== it.answer);
+        });
+      } else {
+        const inp = d.querySelector("input"); inp.readOnly = true;
+        inp.classList.toggle("right", s !== null && s >= p); inp.classList.toggle("wrong", !(s !== null && s >= p));
+        const why = d.querySelector(".why");
+        why.querySelectorAll(".override").forEach(b => b.remove());
+        if (!(s >= p)) {
+          const opts = it.type === "kwt" ? [[1,"Give 1 point"],[2,"Give 2 points"]] : [[p,"Mark as correct"]];
+          opts.forEach(([v,t]) => { const b = document.createElement("button"); b.className = "override"; b.textContent = t;
+            b.onclick = () => { S.over[it.n] = v; save(); mark(); }; why.appendChild(b); });
+        }
+      }
+    });
+    got += sg; rows.push([sec.title, sg, sm]);
+  });
+  const pct = Math.round(got / maxPoints * 100);
+  const msg = pct >= 80 ? "Excellent work! 🌟" : pct >= 60 ? "Good job! 👏 Now review the red answers." : pct >= 45 ? "Nearly there – review the red answers. 💪" : "Keep practising – read the explanations. 📚";
+  const row = ([t,a,b]) => `<tr><td>${esc(t)}</td><td><span class="meter"><i style="width:${b ? a/b*100 : 0}%"></i></span>${a}/${b}</td></tr>`;
+  const tl = Object.entries(topics);
+  const review = tl.filter(([,t]) => t.bad).sort((a,b) => b[1].bad/b[1].n - a[1].bad/a[1].n || b[1].bad - a[1].bad);
+  const good = tl.filter(([,t]) => !t.bad).map(([k]) => k);
+  const r = $("#result"); r.style.display = "block";
+  r.innerHTML = `<h2>${esc(nameEl.value)} – result</h2>
+    <div class="score-big">${got} / ${maxPoints} <small style="font-size:1rem;color:var(--muted)">(${pct}%) · time ${fmt(elapsed())}</small></div>
+    <p>${msg}</p><table class="br">${rows.map(row).join("")}</table>
+    ${review.length ? `<h3 style="margin:16px 0 4px">📌 What to review</h3><table class="br">${review.map(([k,t]) =>
+      `<tr><td>${esc(k)}</td><td style="color:var(--bad)">${t.bad} of ${t.n} wrong</td></tr>`).join("")}</table>` : `<p>📌 Nothing to review – perfect! 🎉</p>`}
+    ${good.length ? `<p class="note"><b>✅ You know it:</b> ${good.map(esc).join(" · ")}</p>` : ""}
+    <p><button class="main primary" id="share" type="button">📤 Send results</button></p>
+    ${T.exam ? `<p class="note">${T.examNote || "Guía orientativa: en B2 First, ≈60% de la puntuación ≈ 160 en la Cambridge Scale (aprobado B2)."}</p>` : ""}
+    <p class="note">Las respuestas escritas se corrigen contra una lista de respuestas aceptadas. Si una respuesta tuya es correcta pero no aparece, el profe puede darla por buena con los botones junto a la explicación.</p>`;
+  REPORT = [
+    `📚 ${nameEl.value} · ${T.title}`,
+    `📅 ${dateEl.value} · ⏱ ${fmt(elapsed())} (target ${fmt(LIMIT)})`,
+    `Score: ${got}/${maxPoints} (${pct}%)`,
+    `By part: ${rows.map(([t,a,b]) => `${t.split("·")[0].trim()} ${a}/${b}`).join(" · ")}`,
+    `To review: ${review.length ? review.map(([k,t]) => `${k} (${t.bad}/${t.n})`).join("; ") : "nothing"}`,
+    ...(wrong.length ? ["Mistakes:", ...wrong.map(it => `${it.n}. ${ansText(it)} → ${rightText(it)}${it.topic ? ` [${it.topic}]` : ""}`)] : [])
+  ].join("\n");
+  $("#share").onclick = sendReport;
+}
+async function sendReport(){
+  const title = `${nameEl.value} · ${T.title}`;
+  try { if (navigator.share) { await navigator.share({title, text: REPORT}); return; } } catch(e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(REPORT); alert("Results copied. Paste them in WhatsApp, an email or the chat."); }
+  catch(e) { prompt("Copy the results:", REPORT); }
+}
+$("#check").onclick = () => {
+  if (!S.done) {
+    const un = total - Object.values(S.ans).filter(v => v !== "" && v !== undefined).length;
+    if (un && !confirm(`You have ${un} question(s) without an answer. Check anyway?`)) return;
+    S.done = true; S.end = Date.now(); save();
+  }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  mark(); $("#result").scrollIntoView({behavior:"smooth"});
+};
+if (S.done) mark();
+$("#reset").onclick = () => { if (confirm("Delete all answers and start again?")) { localStorage.removeItem(KEY); location.reload(); } };
+</script>
+</body>
+</html>
