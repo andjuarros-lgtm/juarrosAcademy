@@ -258,13 +258,21 @@ function scoreItem(it){
   if (it.type === "mc") return a === it.answer ? (it.points||1) : 0;
   return it.accept.map(norm).includes(norm(a)) ? (it.points||1) : 0;
 }
+const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };
+const ansText = it => { const a = S.ans[it.n]; if (a === undefined || a === "") return "(blank)";
+  return it.type === "mc" ? `${LET[a]} ${plain(it.options[a])}` : String(a); };
+const rightText = it => it.type === "mc" ? `${LET[it.answer]} ${plain(it.options[it.answer])}` : it.accept[0];
+let REPORT = "";
 function mark(){
-  let got = 0; const rows = [];
+  let got = 0; const rows = [], topics = {}, wrong = [];
   T.sections.forEach(sec => {
     let sg = 0, sm = 0;
     sec.items.forEach(it => {
       const p = it.points || 1; sm += p;
       const s = scoreItem(it); sg += s || 0;
+      const tp = it.topic || sec.title.split("·").pop().trim();
+      const t = topics[tp] = topics[tp] || {n:0, bad:0};
+      t.n++; if (!(s >= p)) { t.bad++; wrong.push(it); }
       const d = document.querySelector(`.q[data-n="${it.n}"]`);
       d.classList.add("checked"); d.classList.remove("ok","ko","partial","empty");
       d.classList.add(s === null ? "empty" : s >= p ? "ok" : s > 0 ? "partial" : "ko");
@@ -289,14 +297,36 @@ function mark(){
     got += sg; rows.push([sec.title, sg, sm]);
   });
   const pct = Math.round(got / maxPoints * 100);
-  const msg = pct >= 80 ? "Excellent – B2 level! 🌟" : pct >= 60 ? "Good – around B2 pass level. 👏" : pct >= 45 ? "Close to B2 – review the red answers. 💪" : "Keep practising – read the explanations. 📚";
+  const msg = pct >= 80 ? "Excellent work! 🌟" : pct >= 60 ? "Good job! 👏 Now review the red answers." : pct >= 45 ? "Nearly there – review the red answers. 💪" : "Keep practising – read the explanations. 📚";
   const row = ([t,a,b]) => `<tr><td>${esc(t)}</td><td><span class="meter"><i style="width:${b ? a/b*100 : 0}%"></i></span>${a}/${b}</td></tr>`;
+  const tl = Object.entries(topics);
+  const review = tl.filter(([,t]) => t.bad).sort((a,b) => b[1].bad/b[1].n - a[1].bad/a[1].n || b[1].bad - a[1].bad);
+  const good = tl.filter(([,t]) => !t.bad).map(([k]) => k);
   const r = $("#result"); r.style.display = "block";
   r.innerHTML = `<h2>${esc(nameEl.value)} – result</h2>
     <div class="score-big">${got} / ${maxPoints} <small style="font-size:1rem;color:var(--muted)">(${pct}%) · time ${fmt(elapsed())}</small></div>
     <p>${msg}</p><table class="br">${rows.map(row).join("")}</table>
-    ${T.exam ? `<p class="note">Guía orientativa: en B2 First, ≈60% de la puntuación ≈ 160 en la Cambridge Scale (aprobado B2).</p>` : ""}
+    ${review.length ? `<h3 style="margin:16px 0 4px">📌 What to review</h3><table class="br">${review.map(([k,t]) =>
+      `<tr><td>${esc(k)}</td><td style="color:var(--bad)">${t.bad} of ${t.n} wrong</td></tr>`).join("")}</table>` : `<p>📌 Nothing to review – perfect! 🎉</p>`}
+    ${good.length ? `<p class="note"><b>✅ You know it:</b> ${good.map(esc).join(" · ")}</p>` : ""}
+    <p><button class="main primary" id="share" type="button">📤 Send results</button></p>
+    ${T.exam ? `<p class="note">${T.examNote || "Guía orientativa: en B2 First, ≈60% de la puntuación ≈ 160 en la Cambridge Scale (aprobado B2)."}</p>` : ""}
     <p class="note">Las respuestas escritas se corrigen contra una lista de respuestas aceptadas. Si una respuesta tuya es correcta pero no aparece, el profe puede darla por buena con los botones junto a la explicación.</p>`;
+  REPORT = [
+    `📚 ${nameEl.value} · ${T.title}`,
+    `📅 ${dateEl.value} · ⏱ ${fmt(elapsed())} (target ${fmt(LIMIT)})`,
+    `Score: ${got}/${maxPoints} (${pct}%)`,
+    `By part: ${rows.map(([t,a,b]) => `${t.split("·")[0].trim()} ${a}/${b}`).join(" · ")}`,
+    `To review: ${review.length ? review.map(([k,t]) => `${k} (${t.bad}/${t.n})`).join("; ") : "nothing"}`,
+    ...(wrong.length ? ["Mistakes:", ...wrong.map(it => `${it.n}. ${ansText(it)} → ${rightText(it)}${it.topic ? ` [${it.topic}]` : ""}`)] : [])
+  ].join("\n");
+  $("#share").onclick = sendReport;
+}
+async function sendReport(){
+  const title = `${nameEl.value} · ${T.title}`;
+  try { if (navigator.share) { await navigator.share({title, text: REPORT}); return; } } catch(e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(REPORT); alert("Results copied. Paste them in WhatsApp, an email or the chat."); }
+  catch(e) { prompt("Copy the results:", REPORT); }
 }
 $("#check").onclick = () => {
   if (!S.done) {
