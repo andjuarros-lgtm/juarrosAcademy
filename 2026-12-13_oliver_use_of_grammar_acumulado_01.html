@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver – Use of Grammar · Cumulative test 01</title>
+<style>
+  :root{
+    --ink:#1f2a37; --muted:#5b6675; --bg:#f6f4ee; --card:#ffffff; --line:#e3ded2;
+    --brand:#1d6f8c; --brand-soft:#e3f1f6; --ok:#1e8a4c; --ok-soft:#e5f5ea;
+    --bad:#c0392b; --bad-soft:#fbe9e7; --accent:#f2b33d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:28px 20px 22px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header h1{margin:0 0 4px;font-size:1.8rem}
+  header p{margin:0;opacity:.9}
+  .student{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .student input{padding:8px 12px;border-radius:8px;border:0;font-size:1rem;min-width:200px}
+  .timer{margin-left:auto;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums}
+  .timer.over{background:var(--accent);color:var(--ink)}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+  nav.toc a{font-size:.85rem;text-decoration:none;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:999px}
+  .intro{font-size:.92rem;color:var(--muted);margin:14px 0 0}
+  section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  section.part h2{margin:0 0 4px;font-size:1.2rem;color:var(--brand)}
+  .tip{font-size:.9rem;color:var(--muted);background:#faf8f2;border-left:4px solid var(--accent);padding:8px 12px;border-radius:6px;margin:10px 0 14px}
+  .tip b{color:var(--ink)}
+  .q{padding:12px 0;border-top:1px dashed var(--line)}
+  .q:first-of-type{border-top:0}
+  .stem{font-weight:500;margin-bottom:8px}
+  .stem .n{display:inline-block;min-width:26px;color:var(--muted);font-weight:600}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);text-align:center;font-weight:600;color:var(--brand)}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;padding-left:26px}
+  .opts label{border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;cursor:pointer;user-select:none;transition:all .12s;background:#fff}
+  .opts label:hover{border-color:var(--brand)}
+  .opts input{display:none}
+  .opts label.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
+  .opts label.right{border-color:var(--ok);background:var(--ok-soft)}
+  .opts label.wrong{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+  .why{display:none;padding-left:26px;margin-top:6px;font-size:.88rem;color:var(--muted)}
+  .checked .why{display:block}
+  .q.ok .why::before{content:"✔ ";color:var(--ok);font-weight:700}
+  .q.ko .why::before{content:"✘ ";color:var(--bad);font-weight:700}
+  .q.empty .why::before{content:"– ";color:var(--muted);font-weight:700}
+  .text-box{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;line-height:2.1}
+  .bar{position:sticky;bottom:0;background:rgba(246,244,238,.96);backdrop-filter:blur(4px);border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
+  .bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600}
+  .primary{background:var(--brand);color:#fff}
+  .ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .progress{margin-left:auto;color:var(--muted);font-size:.9rem}
+  #result{display:none;background:var(--card);border:2px solid var(--brand);border-radius:14px;padding:20px 22px;margin:18px 0}
+  #result h2{margin:0 0 8px}
+  #result h3{margin:16px 0 0;font-size:1rem}
+  .score-big{font-size:2.4rem;font-weight:800;color:var(--brand)}
+  table.br{width:100%;border-collapse:collapse;margin-top:6px;font-size:.92rem}
+  table.br td{padding:6px 4px;border-bottom:1px solid var(--line)}
+  table.br td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+  .meter{height:8px;background:#eee;border-radius:99px;overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
+  .meter i{display:block;height:100%;background:var(--ok)}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px}
+  @media print{ .bar,nav.toc{display:none} section.part{break-inside:avoid} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Use of Grammar · Cumulative test 01</h1>
+    <p>Everything you know so far: last year + Units 1–3 this year &nbsp;|&nbsp; Level A2–B1</p>
+    <div class="student">
+      <input id="name" placeholder="Your name…">
+      <input id="date" type="date">
+      <span class="timer" id="timer">⏱ 00:00 / 25:00</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">40 questions · about 20–25 minutes. Choose <b>one</b> answer for each question. When you finish, click <b>Check my answers</b>.</p>
+  <nav class="toc" id="toc"></nav>
+  <div id="result"></div>
+  <div id="parts"></div>
+</main>
+
+<div class="bar"><div class="wrap">
+  <button class="primary" id="check">Check my answers ✔</button>
+  <button class="ghost" id="reset">Start again</button>
+  <span class="progress" id="progress"></span>
+</div></div>
+
+<footer>Oliver · Cumulative Use of Grammar 01</footer>
+
+<script>
+// Each question: [stem, [correct, ...distractors], explanation, origin]
+// origin: "B" = base A2 · "L" = last year · "T" = this year (Units 1–3)
+const ORIGIN = { B:"Base A2 (cursos anteriores)", L:"Curso pasado", T:"Este curso (Units 1–3)" };
+
+const PARTS = [
+ { id:"p1", title:"Part 1 · Verb tenses",
+   tip:"Present simple (rutinas) · Present continuous (ahora) · Past simple (terminado, <b>ago</b>) · Past continuous (acción larga en el pasado) · <b>going to</b> (planes).",
+   qs:[
+    ["Oliver usually ___ to school by bus.", ["goes","is going","go","went"], "'usually' = rutina → present simple. He/she → goes.", "B"],
+    ["Look! The dog ___ my shoe!", ["is eating","eats","eat","ate"], "'Look!' = está pasando ahora → present continuous.", "B"],
+    ["I ___ my grandparents three days ago.", ["visited","have visited","visit","was visiting"], "'ago' siempre con past simple.", "L"],
+    ["What ___ you doing at 8 o'clock last night?", ["were","did","was","are"], "Past continuous question: What were you doing…?", "L"],
+    ["While I ___ to school, I saw an accident.", ["was walking","walked","am walking","were walking"], "Acción larga con while → was walking (I → was).", "T"],
+    ["Next summer we ___ visit Australia. We've already bought the tickets!", ["are going to","going to","go","went"], "Plan decidido → be going to + verbo.", "B"],
+    ["Who ___ you meet at the party on Saturday?", ["did","do","have","were"], "Pregunta en pasado: Who + did + you + verbo.", "T"],
+    ["Chris ___ a scary story around the campfire last night.", ["told","telled","has told","tells"], "'last night' → past simple. tell → told.", "T"],
+   ]},
+ { id:"p2", title:"Part 2 · Present Perfect",
+   tip:"<b>have/has + participle</b>. <b>ever</b> (¿alguna vez?) · <b>just</b> (acaba de) · <b>already</b> (ya, en afirmativa) · <b>yet</b> (todavía/ya, en negativa y preguntas, al final). Si dices <b>cuándo</b> (yesterday, last week…) → past simple.",
+   qs:[
+    ["Have you ever ___ a camel?", ["ridden","rode","ride","rided"], "ride → rode → ridden. Present perfect usa el participio.", "T"],
+    ["My dad has ___ washed the car. Be careful, it's still wet!", ["just","yet","ever","ago"], "Acaba de pasar → just.", "L"],
+    ["Have you finished your project ___?", ["yet","already","just","ago"], "Pregunta → yet al final.", "T"],
+    ["I ___ that film last Saturday. It was great!", ["saw","have seen","see","seen"], "'last Saturday' dice cuándo → past simple.", "L"],
+    ["We haven't ___ lunch yet. I'm hungry!", ["had","have","has","having"], "haven't + participio: have → had.", "T"],
+   ]},
+ { id:"p3", title:"Part 3 · Modal verbs & suggestions",
+   tip:"<b>should/shouldn't</b> = consejo · <b>must/mustn't</b> = obligación / prohibición · <b>could/couldn't</b> = habilidad en el pasado · Sugerencias: <b>Shall we…? / Let's… / We could… / How about + -ing?</b>",
+   qs:[
+    ["You look really tired. You ___ go to bed early tonight.", ["should","shouldn't","mustn't","must to"], "Consejo → should + verbo (sin 'to').", "L"],
+    ["You ___ use your phone during the exam. It's the rule!", ["mustn't","must","should","don't must"], "Prohibición (regla) → mustn't.", "L"],
+    ["When my grandma was young, she ___ swim very fast. She won lots of prizes!", ["could","can","couldn't","can't"], "Habilidad en el pasado → could.", "L"],
+    ["I ___ ride a bike when I was three. I was too small.", ["couldn't","can't","could","didn't can"], "Negativa en el pasado → couldn't.", "L"],
+    ["___ we go to the cinema tonight?", ["Shall","Let's","How about","Do let's"], "Pregunta para sugerir → Shall we…?", "T"],
+    ["How about ___ a pizza for dinner?", ["ordering","order","to order","we order"], "How about + -ing.", "T"],
+   ]},
+ { id:"p4", title:"Part 4 · Comparing things & adverbs",
+   tip:"Corto: fast → fast<b>er</b> → the fast<b>est</b> · Largo: <b>more</b> / <b>the most</b> interesting · Irregular: good → better → the best; bad → worse → the worst · <b>as … as</b> = igual de · Adverbio: slow → slow<b>ly</b>; good → <b>well</b>.",
+   qs:[
+    ["A cheetah is ___ than a horse.", ["faster","more fast","fastest","the fastest"], "Comparativo corto + than → faster.", "L"],
+    ["That was the ___ film I've ever seen. It was terrible!", ["worst","baddest","most bad","worse"], "bad → worse → the worst.", "L"],
+    ["My bag is as heavy ___ yours.", ["as","than","like","that"], "as + adjetivo + as.", "L"],
+    ["Tortoises move very ___.", ["slowly","slow","slowlier","slowy"], "¿Cómo se mueven? → adverbio: slowly.", "L"],
+    ["Lucy plays the piano ___ than me. She practises every day.", ["better","gooder","more good","best"], "well → better (comparativo irregular).", "L"],
+    ["Is the Amazon the ___ rainforest in the world?", ["biggest","bigest","most big","bigger"], "Superlativo: big → the biggest (dobla la g).", "L"],
+   ]},
+ { id:"p5", title:"Part 5 · Mixed grammar",
+   tip:"<b>How much</b> (incontable) / <b>How many</b> (contable) · <b>a few</b> (contables) / <b>a little</b> (incontables) · Zero conditional: <b>If + present, present</b> · <b>interested in / good at + -ing</b> · <b>when</b> (acción corta) / <b>while</b> (acción larga).",
+   qs:[
+    ["How ___ sugar do we need for the pancakes?", ["much","many","lot","few"], "sugar es incontable → How much.", "L"],
+    ["There are only ___ eggs in the fridge. We need to buy more.", ["a few","a little","much","any"], "eggs es contable → a few.", "L"],
+    ["If you mix blue and yellow, you ___ green.", ["get","got","getting","gets"], "Zero conditional: If + present, present (you → get).", "L"],
+    ["Plants die if they ___ water.", ["don't get","doesn't get","didn't get","not get"], "Zero conditional, they → don't get.", "L"],
+    ["My brother is really good ___ drawing.", ["at","in","on","for"], "good + at.", "T"],
+    ["Are you interested in ___ e-books?", ["reading","read","to read","reads"], "Preposición + -ing.", "T"],
+    ["I was having a shower ___ the phone rang.", ["when","while","yet","during"], "'rang' es la acción corta → when.", "T"],
+   ]},
+];
+
+const CLOZE = {
+  id:"p6", title:"Part 6 · Use of English: A postcard from Ireland",
+  tip:"Read the whole postcard first. Then choose the best word for each gap.",
+  text:`Dear Grandma,<br>We arrived in Dublin three days <g1>. Our hotel is <g2> than our flat at home and it has a swimming pool! Yesterday we <g3> a Viking museum. While we <g4> round the museum, it started to rain, so we stayed inside all afternoon. Mum says we <g5> forget our umbrellas tomorrow! I have <g6> eaten fish and chips for the first time – delicious! Tomorrow we <g7> visit a castle by the sea. I haven't bought you a present <g8>, but I will!<br>Love, Sam`,
+  qs:[
+    ["(1)", ["ago","since","before","yet"], "'three days ago' → hace tres días.", "L"],
+    ["(2)", ["bigger","more big","biggest","big"], "Comparativo con than → bigger.", "L"],
+    ["(3)", ["visited","have visited","visit","were visiting"], "'Yesterday' → past simple.", "L"],
+    ["(4)", ["were walking","walked","are walking","was walking"], "Acción larga interrumpida, we → were walking.", "T"],
+    ["(5)", ["mustn't","must","shouldn't to","don't must"], "Prohibición / aviso fuerte → mustn't.", "L"],
+    ["(6)", ["just","yet","ever","ago"], "Acaba de pasar → I have just eaten.", "L"],
+    ["(7)", ["are going to","go","going","went"], "Plan para mañana → are going to.", "B"],
+    ["(8)", ["yet","already","just","ever"], "Negativa, al final → yet.", "T"],
+  ]
+};
+PARTS.push(CLOZE);
+
+// ---------- render ----------
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const STORE = "oliver-uog-cumulative-01";
+const LIMIT = 25*60;
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e){}
+const persist = () => localStorage.setItem(STORE, JSON.stringify(saved));
+
+const partsEl = document.getElementById("parts");
+const toc = document.getElementById("toc");
+let total = 0;
+
+PARTS.forEach(p => {
+  const sec = document.createElement("section");
+  sec.className = "part"; sec.id = p.id;
+  let html = `<h2>${p.title}</h2><div class="tip">${p.tip}</div>`;
+  if (p.text) html += `<div class="text-box">${p.text.replace(/<g(\d)>/g,(_,n)=>`<span class="gap" id="${p.id}-gap${n-1}">(${n})</span>`)}</div>`;
+  sec.innerHTML = html;
+  p.qs.forEach((q, i) => {
+    total++;
+    const key = `${p.id}-${i}`;
+    const order = saved["_order_"+key] || shuffle(q[1].map((_,k)=>k));
+    saved["_order_"+key] = order;
+    const div = document.createElement("div");
+    div.className = "q"; div.dataset.answer = q[1][0]; div.dataset.origin = q[3];
+    const stem = p.text ? `Gap ${q[0]}` : q[0].replace("___", '<span class="gap">&nbsp;</span>');
+    div.innerHTML = `<div class="stem"><span class="n">${i+1}.</span>${stem}</div>
+      <div class="opts">${order.map(k=>`<label><input type="radio" name="${key}" value="${q[1][k]}"><span>${q[1][k]}</span></label>`).join("")}</div>
+      <div class="why">${q[2]}</div>`;
+    sec.appendChild(div);
+  });
+  partsEl.appendChild(sec);
+  toc.insertAdjacentHTML("beforeend", `<a href="#${p.id}">${p.title.split("·")[0].trim()}</a>`);
+});
+
+function updateGapText(input){
+  const [pid, idx] = input.name.split("-");
+  if (pid === CLOZE.id) document.getElementById(`${pid}-gap${idx}`).textContent = `(${+idx+1}) ${input.value}`;
+}
+function progress(){
+  document.getElementById("progress").textContent = `${document.querySelectorAll(".opts input:checked").length} / ${total} answered`;
+}
+
+// timer: starts with the first answer
+const timerEl = document.getElementById("timer");
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+function elapsed(){ return saved._start ? Math.floor(((saved._end || Date.now()) - saved._start)/1000) : 0; }
+function tick(){
+  const e = elapsed();
+  timerEl.textContent = `⏱ ${fmt(e)} / ${fmt(LIMIT)}`;
+  timerEl.classList.toggle("over", e > LIMIT);
+}
+setInterval(tick, 1000); tick();
+
+document.querySelectorAll(".opts input").forEach(inp => {
+  if (saved[inp.name] === inp.value) { inp.checked = true; inp.parentElement.classList.add("sel"); updateGapText(inp); }
+  inp.addEventListener("change", () => {
+    if (!saved._start) saved._start = Date.now();
+    inp.closest(".opts").querySelectorAll("label").forEach(l=>l.classList.remove("sel"));
+    inp.parentElement.classList.add("sel");
+    saved[inp.name] = inp.value; persist(); updateGapText(inp); progress();
+  });
+});
+progress();
+
+const nameEl = document.getElementById("name"), dateEl = document.getElementById("date");
+nameEl.value = saved._name || "Oliver";
+dateEl.value = saved._date || new Date().toISOString().slice(0,10);
+nameEl.oninput = e => { saved._name = e.target.value; persist(); };
+dateEl.onchange = e => { saved._date = e.target.value; persist(); };
+persist();
+
+function check(){
+  let score = 0; const byPart = [], byOrigin = {};
+  PARTS.forEach(p => {
+    let ps = 0;
+    document.querySelectorAll(`#${p.id} .q`).forEach(q => {
+      q.classList.add("checked");
+      const ans = q.dataset.answer, chosen = q.querySelector("input:checked");
+      q.querySelectorAll("label").forEach(l => {
+        const v = l.querySelector("input").value;
+        if (v === ans) l.classList.add("right");
+        else if (chosen && v === chosen.value) l.classList.add("wrong");
+        l.querySelector("input").disabled = true;
+      });
+      const o = byOrigin[q.dataset.origin] ||= [0,0]; o[1]++;
+      if (!chosen) q.classList.add("empty");
+      else if (chosen.value === ans) { q.classList.add("ok"); ps++; o[0]++; }
+      else q.classList.add("ko");
+    });
+    score += ps; byPart.push([p.title, ps, p.qs.length]);
+  });
+  const pct = Math.round(score/total*100);
+  const msg = pct>=90?"Excellent! 🌟":pct>=75?"Very good! 👏":pct>=60?"Good work — review the red ones. 💪":"Keep practising — read the tips and try again! 📚";
+  const row = ([t,a,b]) => `<tr><td>${t}</td><td><span class="meter"><i style="width:${a/b*100}%"></i></span>${a}/${b}</td></tr>`;
+  const r = document.getElementById("result");
+  r.style.display = "block";
+  r.innerHTML = `<h2>${nameEl.value || "Your"} – result</h2>
+    <div class="score-big">${score} / ${total} <small style="font-size:1rem;color:var(--muted)">(${pct}%) · time ${fmt(elapsed())}</small></div>
+    <p>${msg}</p>
+    <h3>By part</h3><table class="br">${byPart.map(row).join("")}</table>
+    <h3>By origin (para el profe)</h3><table class="br">${["B","L","T"].filter(k=>byOrigin[k]).map(k=>row([ORIGIN[k],...byOrigin[k]])).join("")}</table>
+    <p style="font-size:.85rem;color:var(--muted)">Scroll down to see the correct answers and an explanation for each question.</p>`;
+}
+
+document.getElementById("check").onclick = () => {
+  if (saved._end) return;
+  const unanswered = total - document.querySelectorAll(".opts input:checked").length;
+  if (unanswered && !confirm(`You have ${unanswered} question(s) without an answer. Check anyway?`)) return;
+  saved._end = Date.now(); saved._checked = true; persist();
+  check(); document.getElementById("result").scrollIntoView({behavior:"smooth"});
+};
+if (saved._checked) check();
+
+document.getElementById("reset").onclick = () => {
+  if (!confirm("Delete all answers and start again?")) return;
+  localStorage.removeItem(STORE); location.reload();
+};
+</script>
+</body>
+</html>

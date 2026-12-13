@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-mock · Use of English · Diego</title>
+<style>
+  :root{--ink:#1f2a37;--muted:#5b6675;--bg:#f6f4ee;--card:#fff;--line:#e3ded2;--brand:#2b4c7e;--brand-soft:#e6edf7;--ok:#1e8a4c;--ok-soft:#e5f5ea;--bad:#c0392b;--bad-soft:#fbe9e7;--accent:#f2b33d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:26px 20px 20px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header h1{margin:0 0 4px;font-size:1.7rem}
+  header p{margin:0;opacity:.88}
+  .student{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .student input{padding:8px 12px;border-radius:8px;border:0;font-size:1rem;min-width:180px}
+  .timer{margin-left:auto;background:rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums}
+  .timer.over{background:var(--accent);color:var(--ink)}
+  .intro{font-size:.95rem;color:var(--muted);margin:16px 0 0}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  nav.toc a{font-size:.85rem;text-decoration:none;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:999px}
+  section.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  section.part h2{margin:0 0 6px;font-size:1.2rem;color:var(--brand)}
+  .rubric{font-size:.95rem;font-weight:500;margin:0 0 10px}
+  .tip{font-size:.88rem;color:var(--muted);background:#faf8f2;border-left:4px solid var(--accent);padding:8px 12px;border-radius:6px;margin:8px 0 12px}
+  .example{font-size:.88rem;color:var(--muted);margin:0 0 8px}
+  .text-box{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:8px 0 14px;line-height:1.85}
+  .text-box h3{margin:0 0 8px;text-align:center;font-family:Georgia,serif}
+  .text-box p{margin:0 0 10px}
+  .gap{display:inline-block;min-width:64px;border-bottom:2px solid var(--ink);text-align:center;font-weight:700;color:var(--brand);padding:0 4px;line-height:1.3}
+  .q{padding:12px 0;border-top:1px dashed var(--line)}
+  .q:first-of-type{border-top:0}
+  .stem{font-weight:500;margin-bottom:8px}
+  .n{display:inline-block;min-width:30px;color:var(--muted);font-weight:700}
+  .ctx{font-style:italic;color:var(--muted)}
+  .opts{display:flex;flex-direction:column;gap:6px;padding-left:30px}
+  .opts.row{flex-direction:row;flex-wrap:wrap}
+  .opts label{border:1.5px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;user-select:none;background:#fff;display:flex;gap:8px;align-items:baseline}
+  .opts label b{color:var(--muted)}
+  .opts input{display:none}
+  .opts label.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
+  .opts label.right{border-color:var(--ok);background:var(--ok-soft)}
+  .opts label.wrong{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through}
+  .tin{padding-left:30px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tin input{font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;min-width:220px;text-transform:uppercase}
+  .tin .base{font-weight:700;letter-spacing:.5px;color:var(--brand)}
+  .tin input.right{border-color:var(--ok);background:var(--ok-soft)}
+  .tin input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .kwt .first{margin-bottom:4px}
+  .kwt .key{font-weight:800;letter-spacing:1px;margin:2px 0 6px 30px}
+  .kwt .second{padding-left:30px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .kwt .second input{flex:1;min-width:200px}
+  .why{display:none;padding-left:30px;margin-top:8px;font-size:.88rem;color:var(--muted)}
+  .checked .why{display:block}
+  .q.ok .why::before{content:"✔ ";color:var(--ok);font-weight:700}
+  .q.ko .why::before{content:"✘ ";color:var(--bad);font-weight:700}
+  .q.partial .why::before{content:"½ ";color:#b9770e;font-weight:700}
+  .q.empty .why::before{content:"– ";font-weight:700}
+  .acc{display:block;margin-top:3px}
+  .override{margin-left:6px;font-size:.78rem;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .audio{display:flex;gap:10px;align-items:center;margin:4px 0 8px 30px;flex-wrap:wrap}
+  .audio button{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:600;cursor:pointer}
+  .audio button:disabled{background:#9aa3ad;cursor:not-allowed}
+  .audio small{color:var(--muted)}
+  .script{display:none;margin:8px 0 0 30px;font-size:.86rem;background:#faf8f2;border-radius:8px;padding:8px 12px}
+  .checked .script{display:block}
+  .bar{position:sticky;bottom:0;background:rgba(246,244,238,.96);backdrop-filter:blur(4px);border-top:1px solid var(--line);padding:12px 0;margin-top:24px}
+  .bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button.main{font:inherit;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;font-weight:600}
+  .primary{background:var(--brand);color:#fff}
+  .ghost{background:#fff;border:1.5px solid var(--line)!important;color:var(--ink)}
+  .progress{margin-left:auto;color:var(--muted);font-size:.9rem}
+  #result{display:none;background:var(--card);border:2px solid var(--brand);border-radius:14px;padding:20px 22px;margin:18px 0}
+  #result h2{margin:0 0 6px}
+  .score-big{font-size:2.3rem;font-weight:800;color:var(--brand)}
+  table.br{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+  table.br td{padding:6px 4px;border-bottom:1px solid var(--line)}
+  table.br td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+  .meter{height:8px;background:#eee;border-radius:99px;overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:8px}
+  .meter i{display:block;height:100%;background:var(--ok)}
+  .note{font-size:.85rem;color:var(--muted)}
+  footer{color:var(--muted);font-size:.8rem;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 id="h-title"></h1><p id="h-sub"></p>
+  <div class="student"><input id="name" placeholder="Your name…"><input id="date" type="date"><span class="timer" id="timer"></span></div>
+</div></header>
+<main class="wrap">
+  <p class="intro" id="intro"></p>
+  <nav class="toc" id="toc"></nav>
+  <div id="result"></div>
+  <div id="parts"></div>
+</main>
+<div class="bar"><div class="wrap">
+  <button class="main primary" id="check">Check my answers ✔</button>
+  <button class="main ghost" id="reset">Start again</button>
+  <span class="progress" id="progress"></span>
+</div></div>
+<footer id="foot"></footer>
+
+<script>
+const T = {"id": "diego-minimock-uoe-01", "title": "Mini-mock · Use of English", "subtitle": "B2 First for Schools · Parts 1–4", "student": "Diego", "minutes": 40, "exam": true, "intro": "<p>This is a <strong>mini-mock<\/strong> of the B2 First <em>Use of English<\/em> paper: four parts, 30 questions, about <strong>40 minutes<\/strong>. Work as if it were the real exam: no dictionary, no translator.<\/p><p>Tips: in <strong>Part 1<\/strong>, read the whole sentence before you choose. In <strong>Parts 2 and 3<\/strong>, check spelling and whether you need a plural, a negative or an adverb. In <strong>Part 4<\/strong>, use 2–5 words, don't change the key word, and remember that contractions (<em>didn't, he'd<\/em>) count as two words.<\/p>", "sections": [{"id": "p1", "title": "Part 1 · Multiple-choice cloze", "rubric": "For questions 1-8, read the text below and decide which answer (A, B, C or D) best fits each gap. There is an example at the beginning (0).", "textTitle": "From Bedroom to Business", "text": "<p>When sixteen-year-old Maya Collins started selling hand-painted phone cases to her classmates, she never [[0]] that her hobby would one day become a real business. At first, it was just a way to [[1]] a little extra pocket money. However, once she posted photos of her designs online, orders began to [[2]] in from all over the country.<\/p><p>Running a company while studying for exams was not easy, and Maya admits that she sometimes [[3]] behind with her homework. 'I had to learn to [[4]] my time much better,' she says. 'Now I only work on the business at weekends.'<\/p><p>[[5]] her success, Maya has kept her feet firmly on the ground. She still paints every case by hand, and she has [[6]] down two offers from large companies that wanted to buy her brand. 'It would feel like selling a part of myself,' she explains.<\/p><p>Her advice to other teenagers with a good idea is simple: 'Don't wait for the [[7]] moment, because it never comes. Just start small, and learn from your mistakes [[8]] you go along.'<\/p>", "example": "0 = A imagined (A imagined · B wondered · C regarded · D noticed)", "items": [{"n": 1, "type": "mc", "options": ["win", "gain", "take", "earn"], "answer": 3, "points": 1, "why": "Colocación: <em>earn money<\/em> = ganar dinero trabajando. <em>Win<\/em> es en un premio o lotería; <em>gain<\/em> y <em>take<\/em> no van con <em>pocket money<\/em>."}, {"n": 2, "type": "mc", "options": ["pour", "fall", "drop", "run"], "answer": 0, "points": 1, "why": "Phrasal verb: <em>pour in<\/em> = llegar en gran cantidad (<em>orders poured in<\/em>). <em>Fall in<\/em> = derrumbarse; <em>drop in<\/em> = pasarse de visita; <em>run in<\/em> no tiene ese sentido."}, {"n": 3, "type": "mc", "options": ["lost", "missed", "left", "fell"], "answer": 3, "points": 1, "why": "Expresión fija: <em>fall behind with something<\/em> = retrasarse con algo (deberes, pagos). Los otros verbos no forman esta expresión."}, {"n": 4, "type": "mc", "options": ["control", "manage", "handle", "direct"], "answer": 1, "points": 1, "why": "Colocación: <em>manage your time<\/em> = organizar tu tiempo (<em>time management<\/em>). No se dice <em>control/handle/direct my time<\/em> con este sentido."}, {"n": 5, "type": "mc", "options": ["Although", "Despite", "However", "Even"], "answer": 1, "points": 1, "why": "Linker: <em>despite<\/em> + sustantivo (<em>despite her success<\/em>). <em>Although<\/em> necesita sujeto + verbo; <em>However<\/em> va seguido de coma y una frase completa."}, {"n": 6, "type": "mc", "options": ["put", "let", "turned", "shut"], "answer": 2, "points": 1, "why": "Phrasal verb: <em>turn down an offer<\/em> = rechazar una oferta. <em>Put down<\/em> = dejar/humillar; <em>let down<\/em> = decepcionar; <em>shut down<\/em> = cerrar."}, {"n": 7, "type": "mc", "options": ["total", "whole", "perfect", "complete"], "answer": 2, "points": 1, "why": "Colocación: <em>the perfect moment<\/em> = el momento ideal. <em>Total, whole, complete<\/em> significan 'entero/completo' y no tienen sentido aquí."}, {"n": 8, "type": "mc", "options": ["as", "while", "when", "since"], "answer": 0, "points": 1, "why": "Expresión fija: <em>as you go along<\/em> = sobre la marcha, a medida que avanzas. No se dice <em>while/when/since you go along<\/em>."}]}, {"id": "p2", "title": "Part 2 · Open cloze", "rubric": "For questions 9-16, read the text below and think of the word which best fits each gap. Use only one word in each gap. There is an example at the beginning (0).", "textTitle": "Why Teenagers Need More Sleep", "text": "<p>If you find [[0]] hard to get out of bed on school mornings, you are not alone. Scientists [[9]] known for years that teenagers' body clocks work differently from those of adults. During adolescence, the brain starts producing melatonin, the hormone [[10]] makes us feel sleepy, about two hours later than it did in childhood. [[11]] a result, most teenagers simply cannot fall asleep before eleven o'clock, even if they try.<\/p><p>The problem is that school starts early, so [[12]] students get far less sleep than the eight to ten hours they need. In one study, teenagers who slept for under seven hours were [[13]] likely to catch colds than those who slept for eight.<\/p><p>Some schools have decided to do something about it. In one British experiment, lessons were moved to ten o'clock, and exam results improved [[14]] much that other schools are now considering the idea.<\/p><p>Experts also recommend switching [[15]] your phone at least an hour before bed, as the blue light from screens tricks the brain into thinking it is still daytime. It may not be easy, but your body will thank you [[16]] it.<\/p>", "example": "0 = IT", "items": [{"n": 9, "type": "text", "accept": ["have"], "points": 1, "why": "Auxiliar del present perfect: <em>have known for years<\/em> (algo que empezó en el pasado y sigue siendo verdad). Con <em>for years<\/em> no va past simple."}, {"n": 10, "type": "text", "accept": ["that", "which"], "points": 1, "why": "Pronombre relativo para cosas (<em>the hormone<\/em>) que funciona como sujeto: <em>that<\/em> o <em>which<\/em>. No se puede omitir porque es sujeto."}, {"n": 11, "type": "text", "accept": ["as"], "points": 1, "why": "Linker fijo: <em>As a result<\/em> = como consecuencia."}, {"n": 12, "type": "text", "accept": ["many", "most", "some"], "points": 1, "why": "Cuantificador con sustantivo contable plural (<em>students<\/em>): <em>many<\/em> (o <em>most/some<\/em>). <em>Much<\/em> es para incontables."}, {"n": 13, "type": "text", "accept": ["more"], "points": 1, "why": "Comparativo: <em>more likely to ... than<\/em>. La palabra <em>than<\/em> después del hueco te indica que falta un comparativo; dormir poco hace que te resfríes más."}, {"n": 14, "type": "text", "accept": ["so"], "points": 1, "why": "Estructura <em>so much that<\/em> = tanto que. <em>So<\/em> + adjetivo/adverbio/<em>much<\/em> + <em>that<\/em> expresa consecuencia."}, {"n": 15, "type": "text", "accept": ["off"], "points": 1, "why": "Phrasal verb: <em>switch off<\/em> = apagar (lo contrario de <em>switch on<\/em>)."}, {"n": 16, "type": "text", "accept": ["for"], "points": 1, "why": "Preposición dependiente: <em>thank somebody for something<\/em> = agradecer algo a alguien."}]}, {"id": "p3", "title": "Part 3 · Word formation", "rubric": "For questions 17-24, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line. There is an example at the beginning (0).", "textTitle": "A Festival That Lights Up the City", "text": "<p>Every winter, thousands of [[0]] flood into the small city of Harbridge for its famous Festival of Light. For three nights, local designers turn ordinary streets into an [[17]] world of colour, music and light.<\/p><p>The festival began twenty years ago as a small [[18]] organised by a group of university students, but its [[19]] has grown every year since then. Today, the most [[20]] part of the event is the light show on the walls of the old castle, which is created by [[21]] from all over Europe.<\/p><p>Not everyone is happy, however. Some residents complain that the crowds make it almost [[22]] to move around the city centre, and that the noise late at night is completely [[23]]. The organisers point out that the festival brings a lot of money into local shops and cafés, but they have [[24]] promised to make next year's event a little quieter.<\/p>", "example": "0 = VISITORS (VISIT)", "items": [{"n": 17, "type": "text", "base": "BELIEVE", "accept": ["unbelievable"], "points": 1, "why": "Adjetivo con prefijo negativo: <em>un- + believe + -able<\/em>. El artículo <em>an<\/em> te avisa de que la palabra empieza por vocal."}, {"n": 18, "type": "text", "base": "CELEBRATE", "accept": ["celebration"], "points": 1, "why": "Después de <em>a small<\/em> hace falta un sustantivo: <em>celebrate → celebration<\/em> (sufijo <em>-ion<\/em>)."}, {"n": 19, "type": "text", "base": "POPULAR", "accept": ["popularity"], "points": 1, "why": "Después del posesivo <em>its<\/em> va un sustantivo: <em>popular → popularity<\/em> (sufijo <em>-ity<\/em>)."}, {"n": 20, "type": "text", "base": "IMPRESS", "accept": ["impressive"], "points": 1, "why": "Superlativo <em>the most<\/em> + adjetivo: <em>impress → impressive<\/em> (sufijo <em>-ive<\/em>)."}, {"n": 21, "type": "text", "base": "ART", "accept": ["artists"], "points": 1, "why": "Persona que hace arte: <em>artist<\/em>, y en <strong>plural<\/strong> porque vienen <em>from all over Europe<\/em> y no hay artículo delante."}, {"n": 22, "type": "text", "base": "POSSIBLE", "accept": ["impossible"], "points": 1, "why": "Prefijo negativo <em>im-<\/em> delante de <em>p<\/em>: <em>impossible<\/em>. El sentido es negativo (la gente se queja)."}, {"n": 23, "type": "text", "base": "ACCEPT", "accept": ["unacceptable"], "points": 1, "why": "Adjetivo negativo: <em>un- + accept + -able<\/em>. Los vecinos se quejan, así que hace falta el sentido negativo."}, {"n": 24, "type": "text", "base": "PUBLIC", "accept": ["publicly"], "points": 1, "why": "Adverbio que modifica al verbo <em>promised<\/em>. Ojo a la ortografía: <em>publicly<\/em> (no <em>publically<\/em>)."}]}, {"id": "p4", "title": "Part 4 · Key word transformation", "rubric": "For questions 25-30, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between two and five words, including the word given.", "items": [{"n": 25, "type": "kwt", "first": "A mechanic is repairing my dad's car this week.", "key": "HAVING", "before": "My dad", "after": "this week.", "accept": ["is having his car repaired", "is having the car repaired", "is having his car fixed", "is having the car fixed"], "points": 2, "why": "<em>Have something done<\/em>: <em>have<\/em> (aquí en presente continuo: <em>is having<\/em>) + objeto + participio. Orden: <em>his car<\/em> ANTES de <em>repaired<\/em>. Con <em>'s having<\/em> serían 6 palabras."}, {"n": 26, "type": "kwt", "first": "'I lost my keys yesterday,' Tom said to his mum.", "key": "HAD", "before": "Tom told his mum", "after": "his keys the day before.", "accept": ["he had lost", "that he had lost"], "points": 2, "why": "Reported speech con backshift: past simple (<i>lost<\/i>) → <b>past perfect<\/b> (<i>had lost<\/i>); <i>yesterday<\/i> → <i>the day before<\/i>. Ojo: no vale <i>he'd<\/i>, porque la palabra clave HAD no se puede contraer."}, {"n": 27, "type": "kwt", "first": "Sara didn't revise, so she failed the maths test.", "key": "WOULD", "before": "If Sara had revised, she", "after": "the maths test.", "accept": ["would have passed", "would not have failed", "wouldn't have failed"], "points": 2, "why": "Third conditional: <em>would have<\/em> + participio. Ojo al participio: <em>passed<\/em>/<em>failed<\/em>, nunca <em>would have pass<\/em>."}, {"n": 28, "type": "kwt", "first": "Nobody has cleaned the classroom since Monday.", "key": "BEEN", "before": "The classroom", "after": "since Monday.", "accept": ["has not been cleaned", "hasn't been cleaned"], "points": 2, "why": "Pasiva en present perfect: <em>has (not) been<\/em> + participio. <em>Nobody<\/em> se convierte en negación del verbo."}, {"n": 29, "type": "kwt", "first": "Marta started learning the guitar when she was ten, and she is still learning it.", "key": "LEARNING", "before": "Marta", "after": "the guitar since she was ten.", "accept": ["has been learning", "'s been learning"], "points": 2, "why": "Present perfect continuous: acción que empezó en el pasado y sigue ahora (<em>since<\/em>). Forma: <em>has been<\/em> + <em>-ing<\/em> (no <em>was learning<\/em> ni <em>has learning<\/em>)."}, {"n": 30, "type": "kwt", "first": "I'm sorry I didn't go to the concert with you.", "key": "WISH", "before": "I", "after": "to the concert with you.", "accept": ["wish i had gone", "wish i'd gone", "wish that i had gone", "wish that i'd gone"], "points": 2, "why": "<em>Wish<\/em> + past perfect para lamentar algo del pasado: <em>I wish I had gone<\/em>. Participio de <em>go<\/em>: <em>gone<\/em> (no <em>went<\/em>)."}]}]};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s ?? "").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:]+$/,"").replace(/\s+/g," ").trim();
+const LET = "ABCDEFGH";
+const KEY = "quiz-" + T.id;
+let S = {}; try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) {}
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+S.ans = S.ans || {}; S.over = S.over || {}; S.plays = S.plays || {};
+
+document.title = T.title + " · " + T.student;
+$("#h-title").textContent = T.title;
+$("#h-sub").textContent = T.subtitle || "";
+$("#intro").innerHTML = T.intro || "";
+$("#foot").textContent = `${T.student} · ${T.title}`;
+
+// ---------- speech ----------
+let VOICES = [];
+function loadVoices(){ VOICES = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang)); }
+if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(kind){
+  if (!VOICES.length) return null;
+  const gb = VOICES.filter(v => /en[-_]GB/i.test(v.lang));
+  const pool = gb.length ? gb : VOICES;
+  const fem = /female|woman|serena|kate|libby|sonia|hazel|susan|martha|stephanie|samantha|karen|moira|tessa|fiona|emma|amy|olivia/i;
+  const mal = /male|man|daniel|george|ryan|arthur|oliver|thomas|alex|fred|rishi|james|brian|guy|harry/i;
+  if (kind === "F") return pool.find(v => fem.test(v.name) && !/\bmale\b/i.test(v.name)) || pool[0];
+  if (kind === "M") return pool.find(v => mal.test(v.name) && !/female/i.test(v.name)) || pool[Math.min(1,pool.length-1)];
+  return pool.find(v => mal.test(v.name)) || pool[0];
+}
+function speak(lines, onEnd){
+  if (!window.speechSynthesis){ alert("This browser cannot play the audio (no speech synthesis)."); return; }
+  speechSynthesis.cancel(); loadVoices();
+  lines.forEach((l, i) => {
+    const u = new SpeechSynthesisUtterance(l.t);
+    const v = pickVoice(l.v); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB";
+    u.rate = l.v === "N" ? 0.95 : 0.98; u.pitch = l.v === "F" ? 1.1 : (l.v === "M" ? 0.9 : 1);
+    if (i === lines.length - 1) u.onend = onEnd;
+    speechSynthesis.speak(u);
+  });
+}
+function audioBlock(id, audio){
+  const plays = S.plays[id] || 0;
+  return `<div class="audio" data-aid="${id}"><button type="button" ${plays>=2?"disabled":""}>▶ Play</button><small>${plays}/2 plays</small></div>
+          <div class="script">${audio.lines.map(l => `<div><b>${l.v==="N"?"":l.v==="F"?"Female:":"Male:"}</b> ${esc(l.t)}</div>`).join("")}</div>`;
+}
+const AUDIO = {};
+
+// ---------- render ----------
+let maxPoints = 0;
+const parts = $("#parts");
+T.sections.forEach(sec => {
+  const el = document.createElement("section");
+  el.className = "part"; el.id = sec.id;
+  let h = `<h2>${esc(sec.title)}</h2>`;
+  if (sec.rubric) h += `<p class="rubric">${sec.rubric}</p>`;
+  if (sec.tip) h += `<div class="tip">${sec.tip}</div>`;
+  if (sec.audio) { AUDIO[sec.id] = sec.audio; h += audioBlock(sec.id, sec.audio); }
+  if (sec.example) h += `<p class="example">Example: ${esc(sec.example)}</p>`;
+  if (sec.text) {
+    const body = sec.text.replace(/\[\[(\d+)\]\]/g, (_, n) => n === "0" ? `<span class="gap">(0)</span>` : `<span class="gap" id="gap-${n}">(${n})</span>`);
+    h += `<div class="text-box">${sec.textTitle ? `<h3>${esc(sec.textTitle)}</h3>` : ""}${body}</div>`;
+  }
+  el.innerHTML = h;
+  sec.items.forEach(it => {
+    maxPoints += it.points || 1;
+    const d = document.createElement("div");
+    d.className = "q " + it.type; d.dataset.n = it.n;
+    let q = "";
+    if (it.audio) { AUDIO["i"+it.n] = it.audio; }
+    if (it.type === "mc") {
+      const lab = it.context ? `<span class="ctx">${esc(it.context)}</span><br>` : "";
+      q += `<div class="stem"><span class="n">${it.n}</span>${lab}${it.stem || (sec.text ? "" : "")}</div>`;
+      if (it.audio) q += audioBlock("i"+it.n, it.audio);
+      const short = it.options.every(o => o.length <= 22);
+      q += `<div class="opts ${short ? "row" : ""}">${it.options.map((o,k) =>
+        `<label><input type="radio" name="q${it.n}" value="${k}"><b>${LET[k]}</b><span>${o}</span></label>`).join("")}</div>`;
+    } else if (it.type === "text") {
+      q += `<div class="stem"><span class="n">${it.n}</span>${it.stem || ""}</div>
+            <div class="tin"><input name="q${it.n}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="answer">${it.base ? `<span class="base">${esc(it.base)}</span>` : ""}</div>`;
+    } else if (it.type === "kwt") {
+      q += `<div class="stem first"><span class="n">${it.n}</span>${esc(it.first)}</div>
+            <div class="key">${esc(it.key)}</div>
+            <div class="second">${esc(it.before)} <input name="q${it.n}" autocomplete="off" autocapitalize="characters" spellcheck="false" class="tin-in" style="font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;text-transform:uppercase"> ${esc(it.after)}</div>`;
+    }
+    q += `<div class="why">${it.why || ""}${it.accept ? `<span class="acc">Accepted: <b>${it.accept.map(esc).join(" / ")}</b></span>` : ""}</div>`;
+    d.innerHTML = q;
+    el.appendChild(d);
+  });
+  parts.appendChild(el);
+  $("#toc").insertAdjacentHTML("beforeend", `<a href="#${sec.id}">${esc(sec.title.split("·")[0].trim())}</a>`);
+});
+
+// audio buttons
+document.querySelectorAll(".audio").forEach(a => {
+  const id = a.dataset.aid, btn = a.querySelector("button"), lbl = a.querySelector("small");
+  btn.onclick = () => {
+    if ((S.plays[id]||0) >= 2) return;
+    btn.disabled = true; btn.textContent = "🔊 Playing…";
+    speak(AUDIO[id].lines, () => {
+      S.plays[id] = (S.plays[id]||0) + 1; save();
+      lbl.textContent = `${S.plays[id]}/2 plays`;
+      btn.textContent = "▶ Play again"; btn.disabled = S.plays[id] >= 2;
+    });
+    if (!S.start) { S.start = Date.now(); save(); }
+  };
+});
+
+// restore + listeners
+function gapText(n, v){ const g = document.getElementById("gap-"+n); if (g) g.textContent = v ? `(${n}) ${v}` : `(${n})`; }
+const ITEMS = {}; T.sections.forEach(s => s.items.forEach(it => ITEMS[it.n] = Object.assign({sec:s.id}, it)));
+Object.values(ITEMS).forEach(it => {
+  const name = "q" + it.n, saved = S.ans[it.n];
+  if (it.type === "mc") {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+      if (saved !== undefined && +r.value === saved) { r.checked = true; r.parentElement.classList.add("sel"); gapText(it.n, it.options[saved]); }
+      r.addEventListener("change", () => {
+        if (S.done) return;
+        r.closest(".opts").querySelectorAll("label").forEach(l => l.classList.remove("sel"));
+        r.parentElement.classList.add("sel");
+        S.ans[it.n] = +r.value; if (!S.start) S.start = Date.now(); save(); gapText(it.n, it.options[+r.value]); progress();
+      });
+    });
+  } else {
+    const inp = document.querySelector(`input[name="${name}"]`);
+    if (saved !== undefined) { inp.value = saved; gapText(it.n, saved.toUpperCase()); }
+    inp.addEventListener("input", () => {
+      if (S.done) return;
+      S.ans[it.n] = inp.value; if (!S.start) S.start = Date.now(); save(); gapText(it.n, inp.value.toUpperCase()); progress();
+    });
+  }
+});
+const total = Object.keys(ITEMS).length;
+function progress(){ const n = Object.values(S.ans).filter(v => v !== "" && v !== undefined).length; $("#progress").textContent = `${n} / ${total} answered`; }
+progress();
+
+// timer
+const LIMIT = (T.minutes || 20) * 60;
+const fmt = s => `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+const elapsed = () => S.start ? Math.floor(((S.end || Date.now()) - S.start)/1000) : 0;
+function tick(){ const e = elapsed(); $("#timer").textContent = `⏱ ${fmt(e)} / ${fmt(LIMIT)}`; $("#timer").classList.toggle("over", e > LIMIT); }
+setInterval(tick, 1000); tick();
+
+const nameEl = $("#name"), dateEl = $("#date");
+nameEl.value = S.name || T.student; dateEl.value = S.date || new Date().toISOString().slice(0,10);
+nameEl.oninput = e => { S.name = e.target.value; save(); };
+dateEl.onchange = e => { S.date = e.target.value; save(); };
+
+// ---------- marking ----------
+function scoreItem(it){
+  const a = S.ans[it.n];
+  if (S.over[it.n] !== undefined) return S.over[it.n];
+  if (a === undefined || a === "") return null;
+  if (it.type === "mc") return a === it.answer ? (it.points||1) : 0;
+  return it.accept.map(norm).includes(norm(a)) ? (it.points||1) : 0;
+}
+function mark(){
+  let got = 0; const rows = [];
+  T.sections.forEach(sec => {
+    let sg = 0, sm = 0;
+    sec.items.forEach(it => {
+      const p = it.points || 1; sm += p;
+      const s = scoreItem(it); sg += s || 0;
+      const d = document.querySelector(`.q[data-n="${it.n}"]`);
+      d.classList.add("checked"); d.classList.remove("ok","ko","partial","empty");
+      d.classList.add(s === null ? "empty" : s >= p ? "ok" : s > 0 ? "partial" : "ko");
+      if (it.type === "mc") {
+        d.querySelectorAll("label").forEach(l => {
+          const v = +l.querySelector("input").value; l.querySelector("input").disabled = true;
+          l.classList.toggle("right", v === it.answer);
+          l.classList.toggle("wrong", S.ans[it.n] === v && v !== it.answer);
+        });
+      } else {
+        const inp = d.querySelector("input"); inp.readOnly = true;
+        inp.classList.toggle("right", s !== null && s >= p); inp.classList.toggle("wrong", !(s !== null && s >= p));
+        const why = d.querySelector(".why");
+        why.querySelectorAll(".override").forEach(b => b.remove());
+        if (!(s >= p)) {
+          const opts = it.type === "kwt" ? [[1,"Give 1 point"],[2,"Give 2 points"]] : [[p,"Mark as correct"]];
+          opts.forEach(([v,t]) => { const b = document.createElement("button"); b.className = "override"; b.textContent = t;
+            b.onclick = () => { S.over[it.n] = v; save(); mark(); }; why.appendChild(b); });
+        }
+      }
+    });
+    got += sg; rows.push([sec.title, sg, sm]);
+  });
+  const pct = Math.round(got / maxPoints * 100);
+  const msg = pct >= 80 ? "Excellent – B2 level! 🌟" : pct >= 60 ? "Good – around B2 pass level. 👏" : pct >= 45 ? "Close to B2 – review the red answers. 💪" : "Keep practising – read the explanations. 📚";
+  const row = ([t,a,b]) => `<tr><td>${esc(t)}</td><td><span class="meter"><i style="width:${b ? a/b*100 : 0}%"></i></span>${a}/${b}</td></tr>`;
+  const r = $("#result"); r.style.display = "block";
+  r.innerHTML = `<h2>${esc(nameEl.value)} – result</h2>
+    <div class="score-big">${got} / ${maxPoints} <small style="font-size:1rem;color:var(--muted)">(${pct}%) · time ${fmt(elapsed())}</small></div>
+    <p>${msg}</p><table class="br">${rows.map(row).join("")}</table>
+    ${T.exam ? `<p class="note">Guía orientativa: en B2 First, ≈60% de la puntuación ≈ 160 en la Cambridge Scale (aprobado B2).</p>` : ""}
+    <p class="note">Las respuestas escritas se corrigen contra una lista de respuestas aceptadas. Si una respuesta tuya es correcta pero no aparece, el profe puede darla por buena con los botones junto a la explicación.</p>`;
+}
+$("#check").onclick = () => {
+  if (!S.done) {
+    const un = total - Object.values(S.ans).filter(v => v !== "" && v !== undefined).length;
+    if (un && !confirm(`You have ${un} question(s) without an answer. Check anyway?`)) return;
+    S.done = true; S.end = Date.now(); save();
+  }
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  mark(); $("#result").scrollIntoView({behavior:"smooth"});
+};
+if (S.done) mark();
+$("#reset").onclick = () => { if (confirm("Delete all answers and start again?")) { localStorage.removeItem(KEY); location.reload(); } };
+</script>
+</body>
+</html>
